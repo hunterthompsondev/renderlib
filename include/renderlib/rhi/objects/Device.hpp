@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/resources/Resources.hpp>
 
 #include "QueueFamily.hpp"
 
@@ -20,6 +21,10 @@ class Device
     Device &operator=(Device &) = delete;
 
     virtual std::vector<QueueFamily *> GetQueueFamilies() = 0;
+
+    // Resource Creation
+    virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) = 0;
+    virtual void DestoryShaderModule(Resource::ShaderModuleHandle handle) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;

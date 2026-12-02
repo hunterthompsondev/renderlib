@@ -8,3 +8,7 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE 
         ${CMAKE_PROJECT_NAME}
 )
+
+add_subdirectory(resources)
+# add_dependencies(example example_resources)
+add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-resources)

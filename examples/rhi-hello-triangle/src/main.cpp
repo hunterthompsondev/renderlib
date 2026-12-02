@@ -4,9 +4,12 @@
 
 #include <renderlib/rhi/RHI.hpp>
 
+#include "utils.hpp"
+
 using namespace Renderlib::Type;
 using namespace Renderlib::Object;
 using namespace Renderlib::Desc;
+using namespace Renderlib::Resource;
 
 int main()
 {
@@ -23,6 +26,12 @@ int main()
 
     std::unique_ptr<CommandPool> cmdPool = queueFamilies[0]->CreateCommandPool({.transient = true});
     std::unique_ptr<CommandBuffer> cmd = cmdPool->CreateCommandBuffer();
+
+    std::vector<std::byte> fragBytecode = loadFile("resources/shaders/triangle.frag.spv");
+    std::vector<std::byte> vertBytecode = loadFile("resources/shaders/triangle.vert.spv");
+
+    ShaderModuleHandle fragModule = device->CreateShaderModule({.code = std::span(fragBytecode)});
+    ShaderModuleHandle vertModule = device->CreateShaderModule({.code = std::span(vertBytecode)});
 
     return 0;
 }

@@ -19,6 +19,8 @@ target_include_directories(${PROJECT_NAME}
 
 add_subdirectory(src/rhi)
 
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+
 # Examples
 add_subdirectory(examples/system-query)
 add_subdirectory(examples/rhi-hello-triangle)

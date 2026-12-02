@@ -6,3 +6,4 @@
 #include "InstanceDesc.hpp"
 #include "QueueDesc.hpp"
 #include "QueueFamilyDesc.hpp"
+#include "ShaderModuleDesc.hpp"

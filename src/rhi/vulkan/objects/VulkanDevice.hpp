@@ -4,8 +4,11 @@
 #include <vulkan/vulkan_raii.hpp>
 
 #include <renderlib/rhi/objects/Device.hpp>
+#include <renderlib/rhi/resources/Resources.hpp>
+#include <rhi/vulkan/resources/Resources.hpp>
 
 #include "VulkanQueueFamily.hpp"
+#include "renderlib/rhi/resources/ResourcePool.hpp"
 
 // Maybe move to contstructor argument in the future.
 static std::vector<const char *> debugDeviceExtentions = {};
@@ -26,9 +29,16 @@ class VulkanDevice : public Device
 
     std::vector<QueueFamily *> GetQueueFamilies() override;
 
+    // Resource creation
+    Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) override;
+    void DestoryShaderModule(Resource::ShaderModuleHandle handle) override;
+
   private:
     vk::raii::Device m_device = nullptr;
     std::deque<VulkanQueueFamily> m_queueFamilies;
+
+    // Resource pools
+    Resource::ResourcePool<Resource::VulkanShaderModule, Resource::ShaderModuleTag> m_shaderModulePool;
 };
 
 } // namespace Renderlib::Object
