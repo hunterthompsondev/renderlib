@@ -1,5 +1,7 @@
 #pragma once
 
+#include "renderlib/rhi/types/MemoryTypes.hpp"
+#include "vulkan/vulkan.hpp"
 #include <array>
 
 #include <vulkan/vulkan_raii.hpp>
@@ -52,6 +54,55 @@ inline Type::AdapterQueueFlags FromVk(vk::QueueFlags f)
     if (Any(c & (Type::AdapterQueueFlags::Graphics | Type::AdapterQueueFlags::Compute)))
         c |= Type::AdapterQueueFlags::Transfer;
     return c;
+}
+
+constexpr std::array MemoryPropertyFlagsTable = {
+    FlagPair<vk::MemoryPropertyFlagBits, Type::MemoryPropertyFlags>{vk::MemoryPropertyFlagBits::eDeviceLocal,
+                                                                    Type::MemoryPropertyFlags::DeviceLocal},
+    FlagPair<vk::MemoryPropertyFlagBits, Type::MemoryPropertyFlags>{vk::MemoryPropertyFlagBits::eHostVisible,
+                                                                    Type::MemoryPropertyFlags::HostVisible},
+    FlagPair<vk::MemoryPropertyFlagBits, Type::MemoryPropertyFlags>{vk::MemoryPropertyFlagBits::eHostCoherent,
+                                                                    Type::MemoryPropertyFlags::HostCoherent},
+    FlagPair<vk::MemoryPropertyFlagBits, Type::MemoryPropertyFlags>{vk::MemoryPropertyFlagBits::eHostCached,
+                                                                    Type::MemoryPropertyFlags::HostCached},
+};
+
+inline Type::MemoryPropertyFlags FromVk(vk::MemoryPropertyFlags f)
+{
+    return FromVk(f, MemoryPropertyFlagsTable);
+}
+inline vk::MemoryPropertyFlags ToVk(Type::MemoryPropertyFlags f)
+{
+    return ToVk(f, MemoryPropertyFlagsTable);
+}
+
+constexpr std::array BufferUsageFlagsTable = {
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eTransferSrc,
+                                                              Type::BufferUsageFlags::TransferSrc},
+
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eTransferDst,
+                                                              Type::BufferUsageFlags::TransferDst},
+
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eVertexBuffer,
+                                                              Type::BufferUsageFlags::Vertex},
+
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eIndexBuffer,
+                                                              Type::BufferUsageFlags::Index},
+
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eUniformBuffer,
+                                                              Type::BufferUsageFlags::Uniform},
+
+    FlagPair<vk::BufferUsageFlagBits, Type::BufferUsageFlags>{vk::BufferUsageFlagBits::eStorageBuffer,
+                                                              Type::BufferUsageFlags::Storage},
+};
+
+inline Type::BufferUsageFlags FromVk(vk::BufferUsageFlags f)
+{
+    return FromVk(f, BufferUsageFlagsTable);
+}
+inline vk::BufferUsageFlags ToVk(Type::BufferUsageFlags f)
+{
+    return ToVk(f, BufferUsageFlagsTable);
 }
 
 } // namespace Renderlib
