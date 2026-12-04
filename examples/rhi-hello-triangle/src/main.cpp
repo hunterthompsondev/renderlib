@@ -33,5 +33,17 @@ int main()
     ShaderModuleHandle fragModule = device->CreateShaderModule({.code = std::span(fragBytecode)});
     ShaderModuleHandle vertModule = device->CreateShaderModule({.code = std::span(vertBytecode)});
 
+    BufferHandle uniformBuffer = device->CreateBuffer(
+        {.memoryPropertyFlags = MemoryPropertyFlags::HostCoherent | MemoryPropertyFlags::HostVisible,
+         .bufferUsageFlags = BufferUsageFlags::Uniform,
+         .size = 1024});
+
+    BufferHandle vertexBuffer = device->CreateBuffer({.memoryPropertyFlags = MemoryPropertyFlags::DeviceLocal,
+                                                      .bufferUsageFlags = BufferUsageFlags::Vertex,
+                                                      .size = 1024});
+
+    BufferHandle indexBuffer = device->CreateBuffer({.memoryPropertyFlags = MemoryPropertyFlags::DeviceLocal,
+                                                     .bufferUsageFlags = BufferUsageFlags::Index,
+                                                     .size = 1024});
     return 0;
 }

@@ -26,6 +26,9 @@ class Device
     virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) = 0;
     virtual void DestoryShaderModule(Resource::ShaderModuleHandle handle) = 0;
 
+    virtual Resource::BufferHandle CreateBuffer(const Desc::BufferDesc &desc) = 0;
+    virtual void DestroyBuffer(Resource::BufferHandle handle) = 0;
+
   protected:
     Desc::DeviceDesc m_desc;
 };

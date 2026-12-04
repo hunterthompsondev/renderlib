@@ -5,7 +5,8 @@
 namespace Renderlib::Object
 {
 
-VulkanDevice::VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::PhysicalDevice &physicalDevice) : Device(desc)
+VulkanDevice::VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::PhysicalDevice &physicalDevice)
+    : Device(desc), m_physicalDevice(physicalDevice)
 {
     // Check device extension compatibility
     std::vector<const char *> requiredExtensions = deviceExtensions;
