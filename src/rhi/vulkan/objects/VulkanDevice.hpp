@@ -42,6 +42,10 @@ class VulkanDevice : public Device
     void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
     void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
 
+    Resource::BindGroupPoolHandle CreateBindGroupPool() override;
+    void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) override;
+    void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) override;
+
   private:
     vk::raii::Device m_device = nullptr;
     std::deque<VulkanQueueFamily> m_queueFamilies;
@@ -51,6 +55,7 @@ class VulkanDevice : public Device
     // Resource pools
     Resource::ResourcePool<Resource::VulkanShaderModule, Resource::ShaderModuleTag> m_shaderModulePool;
     Resource::ResourcePool<Resource::VulkanBuffer, Resource::BufferTag> m_bufferPool;
+    Resource::ResourcePool<Resource::VulkanDescriptorPool, Resource::BindGroupPoolTag> m_descriptorPool;
 };
 
 } // namespace Renderlib::Object

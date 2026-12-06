@@ -45,5 +45,8 @@ int main()
     BufferHandle indexBuffer = device->CreateBuffer({.memoryPropertyFlags = MemoryPropertyFlags::DeviceLocal,
                                                      .bufferUsageFlags = BufferUsageFlags::Index,
                                                      .size = 1024});
+
+    BindGroupPoolHandle bindGroupPool = device->CreateBindGroupPool();
+
     return 0;
 }

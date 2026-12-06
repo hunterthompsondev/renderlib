@@ -33,6 +33,10 @@ class Device
     virtual void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
     virtual void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
 
+    virtual Resource::BindGroupPoolHandle CreateBindGroupPool() = 0;
+    virtual void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
+    virtual void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
+
   protected:
     Desc::DeviceDesc m_desc;
 };
