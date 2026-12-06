@@ -20,10 +20,6 @@ Resource::BufferHandle VulkanDevice::CreateBuffer(const Desc::BufferDesc &desc)
 
     vk::MemoryRequirements memoryReqs = buffer.getMemoryRequirements();
     uint32_t memoryIdx = FindMemoryType(m_physicalDevice, memoryReqs.memoryTypeBits, memoryPropertyFlags);
-    if (memoryIdx == UINT32_MAX)
-    {
-        throw std::runtime_error("Invalid buffer memory type");
-    }
 
     // Memory allocation
     vk::MemoryAllocateInfo memoryAllocationInfo{};
@@ -42,6 +38,39 @@ Resource::BufferHandle VulkanDevice::CreateBuffer(const Desc::BufferDesc &desc)
 void VulkanDevice::DestroyBuffer(Resource::BufferHandle handle)
 {
     m_bufferPool.Destroy(handle);
+}
+
+void *VulkanDevice::Map(Resource::BufferHandle handle)
+{
+    Resource::VulkanBuffer *buffer = m_bufferPool.Get(handle);
+    return buffer->memory.mapMemory(0, buffer->size);
+}
+
+void VulkanDevice::Unmap(Resource::BufferHandle handle)
+{
+    Resource::VulkanBuffer *buffer = m_bufferPool.Get(handle);
+    buffer->memory.unmapMemory();
+}
+
+void VulkanDevice::Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size)
+
+{
+    Resource::VulkanBuffer *buffer = m_bufferPool.Get(handle);
+
+    vk::MappedMemoryRange range{};
+    range.setMemory(buffer->memory).setOffset(offset).setSize(size);
+
+    m_device.flushMappedMemoryRanges(range);
+}
+
+void VulkanDevice::Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size)
+{
+    Resource::VulkanBuffer *buffer = m_bufferPool.Get(handle);
+
+    vk::MappedMemoryRange range{};
+    range.setMemory(buffer->memory).setOffset(offset).setSize(size);
+
+    m_device.invalidateMappedMemoryRanges(range);
 }
 
 } // namespace Renderlib::Object

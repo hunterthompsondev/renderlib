@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <stdexcept>
 #include <unordered_map>
 
 #include "Handles.hpp"
@@ -38,13 +39,21 @@ template <typename T, typename Tag> class ResourcePool
     T *Get(Handle<Tag> handle)
     {
         auto it = m_resources.find(handle.id);
-        return it != m_resources.end() ? &it->second : nullptr;
+        if (it == m_resources.end())
+        {
+            throw std::runtime_error("Resource not found");
+        }
+        return &it->second;
     }
 
     const T *Get(Handle<Tag> handle) const
     {
         auto it = m_resources.find(handle.id);
-        return it != m_resources.end() ? &it->second : nullptr;
+        if (it == m_resources.end())
+        {
+            throw std::runtime_error("Resource not found");
+        }
+        return &it->second;
     }
 
   private:

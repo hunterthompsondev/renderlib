@@ -28,6 +28,10 @@ class Device
 
     virtual Resource::BufferHandle CreateBuffer(const Desc::BufferDesc &desc) = 0;
     virtual void DestroyBuffer(Resource::BufferHandle handle) = 0;
+    virtual void *Map(Resource::BufferHandle handle) = 0;
+    virtual void Unmap(Resource::BufferHandle handle) = 0;
+    virtual void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
+    virtual void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;

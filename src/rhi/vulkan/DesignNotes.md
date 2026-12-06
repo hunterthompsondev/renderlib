@@ -15,6 +15,8 @@ A place to organize my thoughts on how to organize things while still learning h
 #### Utilize exceptions ####
 Inadvertantly created the precedent to use exceptions over return codes when implementing objects.
 Resources should then be consistent and throw exceptions over returning a "0" handle or something with an invalid sentinal value
+Before adding a manual exception, will Vulkan throw one or trigger a validation layer warning message? (Atleast for now)
+Is the Vulkan exception descriptive enough?
 
 #### Resource creation structure ####
 Try to translate all generic enums and flags upfront, create Vulkan raii objects, then pass into pool Create method.
@@ -25,3 +27,5 @@ Create info structs declared empty at first then use Vulkan setter methods.
 #### Misc ####
 Use minimal variable name abbreviations (Maybe change)
 Avoid auto (Maybe change)
+Implementing conditional logic? Can the logic be lifted out of the RHI? Can the sub-processes be exposed instead?
+

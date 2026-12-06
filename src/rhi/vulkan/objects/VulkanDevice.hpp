@@ -37,6 +37,10 @@ class VulkanDevice : public Device
 
     Resource::BufferHandle CreateBuffer(const Desc::BufferDesc &desc) override;
     void DestroyBuffer(Resource::BufferHandle handle) override;
+    void *Map(Resource::BufferHandle handle) override;
+    void Unmap(Resource::BufferHandle handle) override;
+    void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
+    void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
 
   private:
     vk::raii::Device m_device = nullptr;
