@@ -1,11 +1,11 @@
 #pragma once
 
 #include <deque>
+
 #include <vulkan/vulkan_raii.hpp>
 
 #include <renderlib/rhi/objects/QueueFamily.hpp>
 
-#include "VulkanCommandPool.hpp"
 #include "VulkanQueue.hpp"
 
 namespace Renderlib::Object

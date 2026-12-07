@@ -1,6 +1,8 @@
 #pragma once
 
-#include <renderlib/rhi/types/Types.hpp>
+#include <cstdint>
+
+#include <renderlib/rhi/types/AdapterTypes.hpp>
 
 namespace Renderlib::Desc
 {

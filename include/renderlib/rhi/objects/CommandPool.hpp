@@ -2,7 +2,7 @@
 
 #include <memory>
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/descriptors/CommandPoolDesc.hpp>
 
 #include "CommandBuffer.hpp"
 

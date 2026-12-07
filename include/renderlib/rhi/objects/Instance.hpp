@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/descriptors/InstanceDesc.hpp>
 
 #include "Adapter.hpp"
 

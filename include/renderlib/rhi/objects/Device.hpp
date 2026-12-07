@@ -2,8 +2,10 @@
 
 #include <vector>
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
-#include <renderlib/rhi/resources/Resources.hpp>
+#include <renderlib/rhi/descriptors/BufferDesc.hpp>
+#include <renderlib/rhi/descriptors/DeviceDesc.hpp>
+#include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
+#include <renderlib/rhi/resources/ResourceDefs.hpp>
 
 #include "QueueFamily.hpp"
 

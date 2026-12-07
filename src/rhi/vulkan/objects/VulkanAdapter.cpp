@@ -2,6 +2,8 @@
 
 #include <rhi/vulkan/utils/FromVkFlags.hpp>
 
+#include "VulkanDevice.hpp"
+
 namespace Renderlib::Object
 {
 

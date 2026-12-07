@@ -4,8 +4,6 @@
 
 #include <renderlib/rhi/objects/Adapter.hpp>
 
-#include "VulkanDevice.hpp"
-
 namespace Renderlib::Object
 {
 class VulkanAdapter : public Adapter

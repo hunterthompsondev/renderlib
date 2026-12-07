@@ -1,8 +1,8 @@
 #pragma once
 
-#include <vector>
+#include <cstdint>
 
-#include <renderlib/rhi/types/Types.hpp>
+#include <vector>
 
 namespace Renderlib::Desc
 {

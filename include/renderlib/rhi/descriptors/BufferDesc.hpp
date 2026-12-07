@@ -2,7 +2,8 @@
 
 #include <cstdint>
 
-#include <renderlib/rhi/types/Types.hpp>
+#include <renderlib/rhi/types/BufferTypes.hpp>
+#include <renderlib/rhi/types/MemoryTypes.hpp>
 
 namespace Renderlib::Desc
 {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <renderlib/rhi/types/Types.hpp>
+#include <renderlib/rhi/types/InstanceTypes.hpp>
 
 namespace Renderlib::Desc
 {

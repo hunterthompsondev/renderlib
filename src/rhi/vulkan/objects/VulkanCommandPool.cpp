@@ -1,5 +1,7 @@
 #include "VulkanCommandPool.hpp"
 
+#include "VulkanCommandBuffer.hpp"
+
 namespace Renderlib::Object
 {
 

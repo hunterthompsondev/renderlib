@@ -1,8 +1,10 @@
 #pragma once
 
 #include <memory>
+#include <vector>
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/descriptors/CommandPoolDesc.hpp>
+#include <renderlib/rhi/descriptors/QueueFamilyDesc.hpp>
 
 #include "CommandPool.hpp"
 #include "Queue.hpp"

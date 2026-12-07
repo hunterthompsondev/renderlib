@@ -4,8 +4,6 @@
 
 #include <renderlib/rhi/objects/CommandPool.hpp>
 
-#include "VulkanCommandBuffer.hpp"
-
 namespace Renderlib::Object
 {
 

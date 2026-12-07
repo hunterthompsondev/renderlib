@@ -1,6 +1,6 @@
 #pragma once
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/descriptors/QueueDesc.hpp>
 
 namespace Renderlib::Object
 {

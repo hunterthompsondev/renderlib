@@ -3,7 +3,8 @@
 #include <memory>
 #include <vector>
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
+#include <renderlib/rhi/descriptors/AdapterDesc.hpp>
+#include <renderlib/rhi/descriptors/DeviceDesc.hpp>
 
 #include "Device.hpp"
 

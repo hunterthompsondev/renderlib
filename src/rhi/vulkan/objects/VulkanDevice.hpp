@@ -4,8 +4,11 @@
 #include <vulkan/vulkan_raii.hpp>
 
 #include <renderlib/rhi/objects/Device.hpp>
-#include <renderlib/rhi/resources/Resources.hpp>
-#include <rhi/vulkan/resources/Resources.hpp>
+#include <renderlib/rhi/resources/ResourceDefs.hpp>
+#include <renderlib/rhi/resources/ResourcePool.hpp>
+#include <rhi/vulkan/resources/VulkanBuffer.hpp>
+#include <rhi/vulkan/resources/VulkanDescriptorPool.hpp>
+#include <rhi/vulkan/resources/VulkanShaderModule.hpp>
 #include <rhi/vulkan/utils/FromVkEnums.hpp>
 #include <rhi/vulkan/utils/FromVkFlags.hpp>
 #include <rhi/vulkan/utils/MemoryUtils.hpp>

@@ -1,7 +1,5 @@
 #pragma once
 
-#include <renderlib/rhi/descriptors/Descriptors.hpp>
-
 namespace Renderlib::Object
 {
 class CommandBuffer
