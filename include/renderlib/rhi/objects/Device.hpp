@@ -2,6 +2,7 @@
 
 #include <vector>
 
+#include <renderlib/rhi/descriptors/BindGroupDesc.hpp>
 #include <renderlib/rhi/descriptors/BindGroupLayoutDesc.hpp>
 #include <renderlib/rhi/descriptors/BufferDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
@@ -42,6 +43,10 @@ class Device
 
     virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutDesc &desc) = 0;
     virtual void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
+
+    virtual Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupDesc &desc) = 0;
+    virtual void DestoryBindGroup(Resource::BindGroupHandle handle) = 0;
+    virtual void WriteBindGroup(const Desc::BindGroupWriteInfo &info) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;

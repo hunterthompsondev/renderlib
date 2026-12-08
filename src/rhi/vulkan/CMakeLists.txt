@@ -10,6 +10,7 @@ target_sources(${PROJECT_NAME} PRIVATE
     objects/VulkanDeviceBuffer.cpp
     objects/VulkanDeviceDescriptorPool.cpp
     objects/VulkanDeviceDescriptorSetLayout.cpp
+    objects/VulkanDeviceDescriptorSet.cpp
 )
 
 find_package(Vulkan REQUIRED)

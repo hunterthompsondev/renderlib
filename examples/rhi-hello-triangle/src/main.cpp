@@ -46,8 +46,6 @@ int main()
                                                      .bufferUsageFlags = BufferUsageFlags::Index,
                                                      .size = 1024});
 
-    BindGroupPoolHandle bindGroupPool = device->CreateBindGroupPool();
-
     BindGroupLayoutHandle bindGroupLayout = device->CreateBindGroupLayout({
         .bindings =
             {
@@ -60,6 +58,42 @@ int main()
                     .binding = 1,
                     .type = BindType::UniformBuffer,
                     .shaderStageFlags = ShaderStageFlags::Vertex,
+                    .count = 2,
+                },
+            },
+    });
+
+    BindGroupPoolHandle bindGroupPool = device->CreateBindGroupPool();
+
+    BindGroupHandle bindGroup = device->CreateBindGroup({.layout = bindGroupLayout, .pool = bindGroupPool});
+    device->WriteBindGroup({
+        .bindGroup = bindGroup,
+        .bindings =
+            {
+                {
+                    .binding = 0,
+                    .type = BindType::UniformBuffer,
+                    .buffer =
+                        {
+                            .handle = uniformBuffer,
+                        },
+                },
+                {
+                    .binding = 1,
+                    .type = BindType::UniformBuffer,
+                    .buffer =
+                        {
+                            .handle = uniformBuffer,
+                        },
+                },
+                {
+                    .binding = 1,
+                    .countIndex = 1,
+                    .type = BindType::UniformBuffer,
+                    .buffer =
+                        {
+                            .handle = uniformBuffer,
+                        },
                 },
             },
     });

@@ -28,4 +28,5 @@ Create info structs declared empty at first then use Vulkan setter methods.
 Use minimal variable name abbreviations (Maybe change)
 Avoid auto (Maybe change)
 Implementing conditional logic? Can the logic be lifted out of the RHI? Can the sub-processes be exposed instead?
-
+Vulkan resource structs should not store handles or backend-agnostic types, they should store vulkan pointesr or vulkan types.
+Vulkan resource structs should contain all the fields in the Desc struct (for now, slim down later). 

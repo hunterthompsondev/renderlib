@@ -14,21 +14,22 @@ Resource::BindGroupPoolHandle VulkanDevice::CreateBindGroupPool()
     };
 
     vk::DescriptorPoolCreateInfo poolCreateInfo{};
-    poolCreateInfo.setPoolSizes(poolSizes).setMaxSets(512);
+    poolCreateInfo.setPoolSizes(poolSizes).setMaxSets(512).setFlags(
+        vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet);
 
     vk::raii::DescriptorPool pool(m_device, poolCreateInfo);
 
-    return m_descriptorPool.Create({.pool = std::move(pool)});
+    return m_descriptorPoolPool.Create({.pool = std::move(pool)});
 }
 
 void VulkanDevice::DestroyBindGroupPool(Resource::BindGroupPoolHandle handle)
 {
-    m_descriptorPool.Destroy(handle);
+    m_descriptorPoolPool.Destroy(handle);
 }
 
 void VulkanDevice::ResetBindGroupPool(Resource::BindGroupPoolHandle handle)
 {
-    Resource::VulkanDescriptorPool *pool = m_descriptorPool.Get(handle);
+    Resource::VulkanDescriptorPool *pool = m_descriptorPoolPool.Get(handle);
     pool->pool.reset();
 }
 

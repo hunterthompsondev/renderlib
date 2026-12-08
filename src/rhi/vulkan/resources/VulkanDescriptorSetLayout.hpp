@@ -2,8 +2,6 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include <renderlib/rhi/descriptors/BindGroupLayoutDesc.hpp>
-
 namespace Renderlib::Resource
 {
 
