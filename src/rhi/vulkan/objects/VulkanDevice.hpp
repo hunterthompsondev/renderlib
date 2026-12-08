@@ -10,6 +10,7 @@
 #include <rhi/vulkan/resources/VulkanDescriptorPool.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSet.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSetLayout.hpp>
+#include <rhi/vulkan/resources/VulkanPipeline.hpp>
 #include <rhi/vulkan/resources/VulkanShaderModule.hpp>
 #include <rhi/vulkan/utils/FromVkEnums.hpp>
 #include <rhi/vulkan/utils/FromVkFlags.hpp>
@@ -58,6 +59,11 @@ class VulkanDevice : public Device
     void DestoryBindGroup(Resource::BindGroupHandle handle) override;
     void WriteBindGroup(const Desc::BindGroupWriteInfo &info) override;
 
+    Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutDesc &desc) override;
+    void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) override;
+    Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) override;
+    void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) override;
+
   private:
     vk::raii::Device m_device = nullptr;
     std::deque<VulkanQueueFamily> m_queueFamilies;
@@ -70,6 +76,8 @@ class VulkanDevice : public Device
     Resource::ResourcePool<Resource::VulkanDescriptorPool, Resource::BindGroupPoolTag> m_descriptorPoolPool;
     Resource::ResourcePool<Resource::VulkanDescriptorSetLayout, Resource::BindGroupLayoutTag> m_descriptorSetLayoutPool;
     Resource::ResourcePool<Resource::VulkanDescriptorSet, Resource::BindGroupTag> m_descriptorSetPool;
+    Resource::ResourcePool<Resource::VulkanPipelineLayout, Resource::PipelineLayoutTag> m_pipelineLayoutPool;
+    Resource::ResourcePool<Resource::VulkanGraphicsPipeline, Resource::GraphicsPipelineTag> m_graphicsPipelinePool;
 };
 
 } // namespace Renderlib::Object

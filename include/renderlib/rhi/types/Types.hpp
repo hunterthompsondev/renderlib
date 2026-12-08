@@ -5,4 +5,5 @@
 #include "BufferTypes.hpp"
 #include "InstanceTypes.hpp"
 #include "MemoryTypes.hpp"
+#include "MiscTypes.hpp"
 #include "PipelineTypes.hpp"

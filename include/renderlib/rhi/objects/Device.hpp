@@ -6,6 +6,7 @@
 #include <renderlib/rhi/descriptors/BindGroupLayoutDesc.hpp>
 #include <renderlib/rhi/descriptors/BufferDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
+#include <renderlib/rhi/descriptors/PipelineDesc.hpp>
 #include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 
@@ -47,6 +48,11 @@ class Device
     virtual Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupDesc &desc) = 0;
     virtual void DestoryBindGroup(Resource::BindGroupHandle handle) = 0;
     virtual void WriteBindGroup(const Desc::BindGroupWriteInfo &info) = 0;
+
+    virtual Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutDesc &desc) = 0;
+    virtual void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) = 0;
+    virtual Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) = 0;
+    virtual void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;

@@ -4,6 +4,7 @@
 
 #include <renderlib/rhi/RHI.hpp>
 
+#include "renderlib/rhi/types/PipelineTypes.hpp"
 #include "utils.hpp"
 
 using namespace Renderlib::Type;
@@ -95,6 +96,42 @@ int main()
                             .handle = uniformBuffer,
                         },
                 },
+            },
+    });
+
+    PipelineLayoutHandle graphicsPipelineLayout = device->CreatePipelineLayout({
+        .bindGroups = {bindGroupLayout},
+        .pushConstantRanges =
+            {
+                {
+                    .offset = 0,
+                    .size = 16,
+                    .shaderStageFlags = ShaderStageFlags::Vertex,
+                },
+                {
+                    .offset = 0,
+                    .size = 32,
+                    .shaderStageFlags = ShaderStageFlags::Fragment,
+                },
+            },
+    });
+
+    GraphicsPipelineHandle graphicsPipeline = device->CreateGraphicsPipeline({
+        .shaderStages =
+            {
+                {
+                    .module = vertModule,
+                    .stage = ShaderStageFlags::Vertex,
+                },
+                {
+                    .module = fragModule,
+                    .stage = ShaderStageFlags::Fragment,
+                },
+            },
+        .layout = graphicsPipelineLayout,
+        .vertexLayout =
+            {
+                .topology = PrimitiveTopology::TriangleList,
             },
     });
 

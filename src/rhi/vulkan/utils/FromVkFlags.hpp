@@ -124,4 +124,19 @@ inline vk::ShaderStageFlags ToVk(Type::ShaderStageFlags f)
     return ToVk(f, ShaderStageFlagsTable);
 }
 
+constexpr std::array CullModeFlagsTable = {
+    FlagPair<vk::CullModeFlagBits, Type::CullModeFlags>{vk::CullModeFlagBits::eBack, Type::CullModeFlags::Back},
+    FlagPair<vk::CullModeFlagBits, Type::CullModeFlags>{vk::CullModeFlagBits::eFront, Type::CullModeFlags::Front},
+    FlagPair<vk::CullModeFlagBits, Type::CullModeFlags>{vk::CullModeFlagBits::eNone, Type::CullModeFlags::None},
+};
+
+inline Type::CullModeFlags FromVk(vk::CullModeFlags f)
+{
+    return FromVk(f, CullModeFlagsTable);
+}
+inline vk::CullModeFlags ToVk(Type::CullModeFlags f)
+{
+    return ToVk(f, CullModeFlagsTable);
+}
+
 } // namespace Renderlib
