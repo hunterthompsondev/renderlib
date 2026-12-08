@@ -1,6 +1,7 @@
 #pragma once
 
 #include "renderlib/rhi/types/MemoryTypes.hpp"
+#include "renderlib/rhi/types/PipelineTypes.hpp"
 #include "vulkan/vulkan.hpp"
 #include <array>
 
@@ -103,6 +104,24 @@ inline Type::BufferUsageFlags FromVk(vk::BufferUsageFlags f)
 inline vk::BufferUsageFlags ToVk(Type::BufferUsageFlags f)
 {
     return ToVk(f, BufferUsageFlagsTable);
+}
+
+constexpr std::array ShaderStageFlagsTable = {
+    FlagPair<vk::ShaderStageFlagBits, Type::ShaderStageFlags>{vk::ShaderStageFlagBits::eVertex,
+                                                              Type::ShaderStageFlags::Vertex},
+    FlagPair<vk::ShaderStageFlagBits, Type::ShaderStageFlags>{vk::ShaderStageFlagBits::eFragment,
+                                                              Type::ShaderStageFlags::Fragment},
+    FlagPair<vk::ShaderStageFlagBits, Type::ShaderStageFlags>{vk::ShaderStageFlagBits::eCompute,
+                                                              Type::ShaderStageFlags::Compute},
+};
+
+inline Type::ShaderStageFlags FromVk(vk::ShaderStageFlags f)
+{
+    return FromVk(f, ShaderStageFlagsTable);
+}
+inline vk::ShaderStageFlags ToVk(Type::ShaderStageFlags f)
+{
+    return ToVk(f, ShaderStageFlagsTable);
 }
 
 } // namespace Renderlib

@@ -26,4 +26,15 @@ constexpr Type::AdapterType FromVk(vk::PhysicalDeviceType t)
     return Type::AdapterType::Other;
 }
 
+constexpr vk::DescriptorType ToVk(Type::BindType t)
+{
+    switch (t)
+    {
+    case Type::BindType::UniformBuffer:
+        return vk::DescriptorType::eUniformBuffer;
+    case Type::BindType::StorageBuffer:
+        return vk::DescriptorType::eStorageBuffer;
+    }
+}
+
 } // namespace Renderlib

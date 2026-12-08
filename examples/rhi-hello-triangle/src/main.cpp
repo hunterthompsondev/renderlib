@@ -48,5 +48,21 @@ int main()
 
     BindGroupPoolHandle bindGroupPool = device->CreateBindGroupPool();
 
+    BindGroupLayoutHandle bindGroupLayout = device->CreateBindGroupLayout({
+        .bindings =
+            {
+                {
+                    .binding = 0,
+                    .type = BindType::UniformBuffer,
+                    .shaderStageFlags = ShaderStageFlags::Vertex | ShaderStageFlags::Fragment,
+                },
+                {
+                    .binding = 1,
+                    .type = BindType::UniformBuffer,
+                    .shaderStageFlags = ShaderStageFlags::Vertex,
+                },
+            },
+    });
+
     return 0;
 }

@@ -2,6 +2,7 @@
 
 #include <vector>
 
+#include <renderlib/rhi/descriptors/BindGroupLayoutDesc.hpp>
 #include <renderlib/rhi/descriptors/BufferDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
 #include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
@@ -38,6 +39,9 @@ class Device
     virtual Resource::BindGroupPoolHandle CreateBindGroupPool() = 0;
     virtual void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
     virtual void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
+
+    virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutDesc &desc) = 0;
+    virtual void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;
