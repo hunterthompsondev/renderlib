@@ -139,4 +139,46 @@ inline vk::CullModeFlags ToVk(Type::CullModeFlags f)
     return ToVk(f, CullModeFlagsTable);
 }
 
+constexpr std::array TextureUsageFlagsTable = {
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eSampled,
+                                                              Type::TextureUsageFlags::Sampled},
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eColorAttachment,
+                                                              Type::TextureUsageFlags::RenderTarget},
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eDepthStencilAttachment,
+                                                              Type::TextureUsageFlags::DepthStencil},
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eStorage,
+                                                              Type::TextureUsageFlags::Storage},
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eTransferSrc,
+                                                              Type::TextureUsageFlags::TransferSrc},
+    FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eTransferDst,
+                                                              Type::TextureUsageFlags::TransferDst},
+};
+
+inline Type::TextureUsageFlags FromVk(vk::ImageUsageFlags f)
+{
+    return FromVk(f, TextureUsageFlagsTable);
+}
+inline vk::ImageUsageFlags ToVk(Type::TextureUsageFlags f)
+{
+    return ToVk(f, TextureUsageFlagsTable);
+}
+
+constexpr std::array TextureAspectFlagsTable = {
+    FlagPair<vk::ImageAspectFlagBits, Type::TextureAspectFlags>{vk::ImageAspectFlagBits::eColor,
+                                                                Type::TextureAspectFlags::Color},
+    FlagPair<vk::ImageAspectFlagBits, Type::TextureAspectFlags>{vk::ImageAspectFlagBits::eDepth,
+                                                                Type::TextureAspectFlags::Depth},
+    FlagPair<vk::ImageAspectFlagBits, Type::TextureAspectFlags>{vk::ImageAspectFlagBits::eStencil,
+                                                                Type::TextureAspectFlags::Stencil},
+};
+
+inline Type::TextureAspectFlags FromVk(vk::ImageAspectFlags f)
+{
+    return FromVk(f, TextureAspectFlagsTable);
+}
+inline vk::ImageAspectFlags ToVk(Type::TextureAspectFlags f)
+{
+    return ToVk(f, TextureAspectFlagsTable);
+}
+
 } // namespace Renderlib

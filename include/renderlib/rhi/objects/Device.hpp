@@ -8,6 +8,7 @@
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
 #include <renderlib/rhi/descriptors/PipelineDesc.hpp>
 #include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
+#include <renderlib/rhi/descriptors/TextureDesc.hpp>
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 
 #include "QueueFamily.hpp"
@@ -53,6 +54,11 @@ class Device
     virtual void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) = 0;
     virtual Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) = 0;
     virtual void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) = 0;
+
+    virtual Resource::TextureHandle CreateTexture(const Desc::TextureDesc &desc) = 0;
+    virtual void DestroyTexture(Resource::TextureHandle handle) = 0;
+    virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewDesc &desc) = 0;
+    virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
 
   protected:
     Desc::DeviceDesc m_desc;

@@ -266,4 +266,80 @@ constexpr Type::CompareOp FromVk(vk::CompareOp op)
     return Type::CompareOp::Always;
 }
 
+constexpr vk::ImageType ToVk(Type::TextureType t)
+{
+    switch (t)
+    {
+    case Type::TextureType::Texture1D:
+        return vk::ImageType::e1D;
+    case Type::TextureType::Texture2D:
+        return vk::ImageType::e2D;
+    case Type::TextureType::Texture3D:
+        return vk::ImageType::e3D;
+    }
+
+    return vk::ImageType::e2D;
+}
+
+constexpr Type::TextureType FromVk(vk::ImageType t)
+{
+    switch (t)
+    {
+    case vk::ImageType::e1D:
+        return Type::TextureType::Texture1D;
+    case vk::ImageType::e2D:
+        return Type::TextureType::Texture2D;
+    case vk::ImageType::e3D:
+        return Type::TextureType::Texture3D;
+    default:
+        break;
+    }
+
+    return Type::TextureType::Texture2D;
+}
+
+constexpr vk::ImageViewType ToVk(Type::TextureViewType t)
+{
+    switch (t)
+    {
+    case Type::TextureViewType::Texture1D:
+        return vk::ImageViewType::e1D;
+    case Type::TextureViewType::Texture2D:
+        return vk::ImageViewType::e2D;
+    case Type::TextureViewType::Texture3D:
+        return vk::ImageViewType::e3D;
+    case Type::TextureViewType::TextureCube:
+        return vk::ImageViewType::eCube;
+    case Type::TextureViewType::Texture1DArray:
+        return vk::ImageViewType::e1DArray;
+    case Type::TextureViewType::Texture2DArray:
+        return vk::ImageViewType::e2DArray;
+    case Type::TextureViewType::TextureCubeArray:
+        return vk::ImageViewType::eCubeArray;
+    }
+
+    return vk::ImageViewType::e2D;
+}
+
+constexpr Type::TextureViewType FromVk(vk::ImageViewType t)
+{
+    switch (t)
+    {
+    case vk::ImageViewType::e1D:
+        return Type::TextureViewType::Texture1D;
+    case vk::ImageViewType::e2D:
+        return Type::TextureViewType::Texture2D;
+    case vk::ImageViewType::e3D:
+        return Type::TextureViewType::Texture3D;
+    case vk::ImageViewType::eCube:
+        return Type::TextureViewType::TextureCube;
+    case vk::ImageViewType::e1DArray:
+        return Type::TextureViewType::Texture1DArray;
+    case vk::ImageViewType::e2DArray:
+        return Type::TextureViewType::Texture2DArray;
+    case vk::ImageViewType::eCubeArray:
+        return Type::TextureViewType::TextureCubeArray;
+    }
+}
+
 } // namespace Renderlib

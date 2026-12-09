@@ -7,3 +7,4 @@
 #include "MemoryTypes.hpp"
 #include "MiscTypes.hpp"
 #include "PipelineTypes.hpp"
+#include "TextureTypes.hpp"

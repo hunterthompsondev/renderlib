@@ -13,6 +13,8 @@ struct BindGroupLayoutTag; using BindGroupLayoutHandle = Handle<BindGroupLayoutT
 struct BindGroupTag; using BindGroupHandle = Handle<BindGroupTag>;
 struct PipelineLayoutTag; using PipelineLayoutHandle = Handle<PipelineLayoutTag>;
 struct GraphicsPipelineTag; using GraphicsPipelineHandle= Handle<GraphicsPipelineTag>;
+struct TextureTag; using TextureHandle = Handle<TextureTag>;
+struct TextureViewTag; using TextureViewHandle = Handle<TextureViewTag>;
 // clang-format on
 
 } // namespace Renderlib::Resource

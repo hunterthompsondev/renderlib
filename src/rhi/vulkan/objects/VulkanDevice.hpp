@@ -12,6 +12,7 @@
 #include <rhi/vulkan/resources/VulkanDescriptorSetLayout.hpp>
 #include <rhi/vulkan/resources/VulkanPipeline.hpp>
 #include <rhi/vulkan/resources/VulkanShaderModule.hpp>
+#include <rhi/vulkan/resources/VulkanTexture.hpp>
 #include <rhi/vulkan/utils/FromVkEnums.hpp>
 #include <rhi/vulkan/utils/FromVkFlags.hpp>
 #include <rhi/vulkan/utils/MemoryUtils.hpp>
@@ -64,6 +65,11 @@ class VulkanDevice : public Device
     Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) override;
     void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) override;
 
+    Resource::TextureHandle CreateTexture(const Desc::TextureDesc &desc) override;
+    void DestroyTexture(Resource::TextureHandle handle) override;
+    Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewDesc &desc) override;
+    void DestroyTextureView(Resource::TextureViewHandle handle) override;
+
   private:
     vk::raii::Device m_device = nullptr;
     std::deque<VulkanQueueFamily> m_queueFamilies;
@@ -78,6 +84,8 @@ class VulkanDevice : public Device
     Resource::ResourcePool<Resource::VulkanDescriptorSet, Resource::BindGroupTag> m_descriptorSetPool;
     Resource::ResourcePool<Resource::VulkanPipelineLayout, Resource::PipelineLayoutTag> m_pipelineLayoutPool;
     Resource::ResourcePool<Resource::VulkanGraphicsPipeline, Resource::GraphicsPipelineTag> m_graphicsPipelinePool;
+    Resource::ResourcePool<Resource::VulkanTexture, Resource::TextureTag> m_texturePool;
+    Resource::ResourcePool<Resource::VulkanTextureView, Resource::TextureViewTag> m_textureViewPool;
 };
 
 } // namespace Renderlib::Object

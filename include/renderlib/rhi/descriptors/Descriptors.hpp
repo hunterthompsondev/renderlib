@@ -11,3 +11,4 @@
 #include "QueueDesc.hpp"
 #include "QueueFamilyDesc.hpp"
 #include "ShaderModuleDesc.hpp"
+#include "TextureDesc.hpp"

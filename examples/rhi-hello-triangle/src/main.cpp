@@ -4,6 +4,7 @@
 
 #include <renderlib/rhi/RHI.hpp>
 
+#include "renderlib/rhi/types/MemoryTypes.hpp"
 #include "renderlib/rhi/types/PipelineTypes.hpp"
 #include "utils.hpp"
 
@@ -134,6 +135,9 @@ int main()
                 .topology = PrimitiveTopology::TriangleList,
             },
     });
+
+    TextureHandle texture = device->CreateTexture({.width = 1024, .height = 1024});
+    TextureViewHandle textureView = device->CreateTextureView({.sourceTexture = texture});
 
     return 0;
 }
