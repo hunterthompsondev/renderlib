@@ -1,11 +1,11 @@
 target_sources(${PROJECT_NAME} PRIVATE
     objects/VulkanInstance.cpp
-    objects/VulkanAdapter.cpp
+    objects/VulkanInstanceAdapter.cpp
+    objects/VulkanInstanceDevice.cpp
     objects/VulkanDevice.cpp
-    objects/VulkanQueueFamily.cpp
-    objects/VulkanQueue.cpp
-    objects/VulkanCommandPool.cpp
-    objects/VulkanCommandBuffer.cpp
+    objects/VulkanDeviceCommandPool.cpp
+    objects/VulkanDeviceCommandBuffer.cpp
+    objects/VulkanDeviceQueue.cpp
     objects/VulkanDeviceShaderModule.cpp
     objects/VulkanDeviceBuffer.cpp
     objects/VulkanDeviceDescriptorPool.cpp

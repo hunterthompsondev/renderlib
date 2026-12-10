@@ -6,6 +6,10 @@ namespace Renderlib::Resource
 {
 
 // clang-format off
+struct AdapterTag; using AdapterHandle = Handle<AdapterTag>;
+struct CommandPoolTag; using CommandPoolHandle = Handle<CommandPoolTag>;
+struct CommandBufferTag; using CommandBufferHandle = Handle<CommandBufferTag>;
+struct QueueTag; using QueueHandle = Handle<QueueTag>;
 struct ShaderModuleTag; using ShaderModuleHandle = Handle<ShaderModuleTag>;
 struct BufferTag; using BufferHandle = Handle<BufferTag>;
 struct BindGroupPoolTag; using BindGroupPoolHandle = Handle<BindGroupPoolTag>;

@@ -5,12 +5,13 @@
 namespace Renderlib::Object
 {
 
-VulkanDevice::VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::PhysicalDevice &physicalDevice)
-    : Device(desc), m_physicalDevice(physicalDevice)
+VulkanDevice::VulkanDevice(const Desc::DeviceCreateInfo &info, const VulkanInstance &instance,
+                           const vk::raii::PhysicalDevice &physicalDevice)
+    : Device(info), m_instance(&instance), m_physicalDevice(physicalDevice)
 {
     // Check device extension compatibility
     std::vector<const char *> requiredExtensions = deviceExtensions;
-    if (m_desc.debugMode)
+    if (info.debugMode)
     {
         requiredExtensions.insert(requiredExtensions.end(), debugDeviceExtentions.begin(), debugDeviceExtentions.end());
     }
@@ -33,7 +34,7 @@ VulkanDevice::VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::Physica
 
     // Configure queues
     std::vector<vk::DeviceQueueCreateInfo> deviceQueueCreateInfos;
-    for (const auto &queueFamily : desc.queues)
+    for (const auto &queueFamily : info.queues)
     {
         vk::DeviceQueueCreateInfo createInfo;
         createInfo.setQueueFamilyIndex(queueFamily.familyIndex).setQueuePriorities(queueFamily.priorites);
@@ -67,30 +68,6 @@ VulkanDevice::VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::Physica
         .setPEnabledExtensionNames(requiredExtensions);
 
     m_device = vk::raii::Device(physicalDevice, deviceCreateInfo);
-
-    // Create queue familes
-    for (const auto &queue : desc.queues)
-    {
-        m_queueFamilies.emplace_back(
-            (Desc::QueueFamilyDesc){.familyIndex = queue.familyIndex,
-                                    .queueCount = static_cast<uint32_t>(queue.priorites.size())},
-            m_device);
-        // for (uint32_t i = 0; i < queue.priorites.size(); i++)
-        // {
-        //     m_queues.emplace_back((Desc::QueueDesc){.familyIndex = queue.familyIndex, .queueIndex = i}, m_device);
-        // }
-    }
-}
-
-std::vector<QueueFamily *> VulkanDevice::GetQueueFamilies()
-{
-    std::vector<QueueFamily *> ptrs;
-    ptrs.reserve(m_queueFamilies.size());
-    for (VulkanQueueFamily &q : m_queueFamilies)
-    {
-        ptrs.push_back(&q);
-    }
-    return ptrs;
 }
 
 } // namespace Renderlib::Object

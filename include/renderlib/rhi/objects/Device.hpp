@@ -1,24 +1,24 @@
 #pragma once
 
-#include <vector>
-
 #include <renderlib/rhi/descriptors/BindGroupDesc.hpp>
 #include <renderlib/rhi/descriptors/BindGroupLayoutDesc.hpp>
 #include <renderlib/rhi/descriptors/BufferDesc.hpp>
+#include <renderlib/rhi/descriptors/CommandBufferDesc.hpp>
+#include <renderlib/rhi/descriptors/CommandPoolDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
 #include <renderlib/rhi/descriptors/PipelineDesc.hpp>
+#include <renderlib/rhi/descriptors/QueueDesc.hpp>
+#include <renderlib/rhi/descriptors/QueueFamilyDesc.hpp>
 #include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
 #include <renderlib/rhi/descriptors/TextureDesc.hpp>
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
-
-#include "QueueFamily.hpp"
 
 namespace Renderlib::Object
 {
 class Device
 {
   public:
-    Device(const Desc::DeviceDesc &desc);
+    Device(const Desc::DeviceCreateInfo &desc);
     virtual ~Device() = default;
 
     Device(const Device &) = delete;
@@ -26,9 +26,13 @@ class Device
     Device(Device &) = delete;
     Device &operator=(Device &) = delete;
 
-    virtual std::vector<QueueFamily *> GetQueueFamilies() = 0;
-
     // Resource Creation
+    virtual Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) = 0;
+
+    virtual Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) = 0;
+
+    virtual Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) = 0;
+
     virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) = 0;
     virtual void DestoryShaderModule(Resource::ShaderModuleHandle handle) = 0;
 
@@ -59,9 +63,6 @@ class Device
     virtual void DestroyTexture(Resource::TextureHandle handle) = 0;
     virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewDesc &desc) = 0;
     virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
-
-  protected:
-    Desc::DeviceDesc m_desc;
 };
 
 } // namespace Renderlib::Object

@@ -4,18 +4,18 @@
 
 namespace Renderlib::Object
 {
-std::unique_ptr<Instance> Instance::Create(const Desc::InstanceDesc &desc)
+std::unique_ptr<Instance> Instance::Create(const Desc::InstanceCreateInfo &info)
 {
-    switch (desc.backend)
+    switch (info.backend)
     {
     case Type::Backend::Vulkan:
-        return VulkanInstance::Create(desc);
+        return VulkanInstance::Create(info);
     default:
-        return VulkanInstance::Create(desc);
+        return VulkanInstance::Create(info);
     }
 }
 
-Instance::Instance(const Desc::InstanceDesc &desc) : m_desc(desc)
+Instance::Instance(const Desc::InstanceCreateInfo &info)
 {
 }
 

@@ -2,20 +2,23 @@
 
 #include <cstdint>
 
+#include <renderlib/rhi/resources/ResourceDefs.hpp>
+
 #include <vector>
 
 namespace Renderlib::Desc
 {
 
-struct DeviceQueueDesc
+struct DeviceQueueCreateInfo
 {
     uint32_t familyIndex;
     std::vector<float> priorites; // Length encodes queue amount
 };
 
-struct DeviceDesc
+struct DeviceCreateInfo
 {
-    std::vector<DeviceQueueDesc> queues;
+    Resource::AdapterHandle adapter;
+    std::vector<DeviceQueueCreateInfo> queues;
     bool debugMode = false;
 };
 

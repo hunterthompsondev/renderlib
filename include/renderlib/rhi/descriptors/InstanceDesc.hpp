@@ -5,7 +5,7 @@
 namespace Renderlib::Desc
 {
 
-struct InstanceDesc
+struct InstanceCreateInfo
 {
     Type::Backend backend = Type::Backend::Vulkan;
     bool debugMode = false;

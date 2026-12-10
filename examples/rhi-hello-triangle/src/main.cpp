@@ -16,18 +16,17 @@ using namespace Renderlib::Resource;
 int main()
 {
     std::unique_ptr<Instance> instance = Instance::Create({.backend = Backend::Vulkan, .debugMode = true});
-    Adapter *adapter = instance->GetAdapters()[0]; // Use first adapter for simplicity
-    std::unique_ptr<Device> device = adapter->CreateDevice({
+    AdapterQueryInfo adapter = instance->QueryAdapters()[0]; // Use first adapter for simplicity
+    std::unique_ptr<Device> device = instance->CreateDevice({
+        .adapter = adapter.handle,
         .queues =
             {
-                (DeviceQueueDesc){.familyIndex = 0, .priorites = {0.5f}}, // Graphics, Compute, Transfer
+                {.familyIndex = 0, .priorites = {0.5f}}, // Graphics, Compute, Transfer
             },
     });
-    std::vector<QueueFamily *> queueFamilies = device->GetQueueFamilies();
-    Queue *gfxQueue = queueFamilies[0]->GetQueues()[0];
-
-    std::unique_ptr<CommandPool> cmdPool = queueFamilies[0]->CreateCommandPool({.transient = true});
-    std::unique_ptr<CommandBuffer> cmd = cmdPool->CreateCommandBuffer();
+    QueueFamilyQueryInfo queueFamily = instance->QueryQueueFamilies(adapter.handle)[0];
+    CommandPoolHandle commandPool = device->CreateCommandPool({.familyIndex = queueFamily.index, .transient = true});
+    QueueHandle queue = device->CreateQueue({.familyIndex = queueFamily.index, .queueIndex = 0});
 
     std::vector<std::byte> fragBytecode = loadFile("resources/shaders/triangle.frag.spv");
     std::vector<std::byte> vertBytecode = loadFile("resources/shaders/triangle.vert.spv");

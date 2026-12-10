@@ -3,7 +3,7 @@
 namespace Renderlib::Object
 {
 
-Device::Device(const Desc::DeviceDesc &desc) : m_desc(desc)
+Device::Device(const Desc::DeviceCreateInfo &info)
 {
 }
 

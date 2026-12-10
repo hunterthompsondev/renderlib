@@ -2,20 +2,18 @@
 
 #include <cstdint>
 
+#include <string>
+
+#include <renderlib/rhi/resources/ResourceDefs.hpp>
 #include <renderlib/rhi/types/AdapterTypes.hpp>
 
 namespace Renderlib::Desc
 {
 
-struct AdapterQueueFamilyInfo
+struct AdapterQueryInfo
 {
-    Type::AdapterQueueFlags flags;
-    uint32_t count;
-};
-
-struct AdapterDesc
-{
-    char name[256] = {};
+    Resource::AdapterHandle handle;
+    std::string name;
     Type::AdapterType type = Type::AdapterType::Other;
     uint32_t vendorId = 0; // raw PCI id
     uint32_t deviceId = 0;

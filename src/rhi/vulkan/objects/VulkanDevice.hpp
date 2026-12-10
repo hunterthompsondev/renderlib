@@ -1,23 +1,25 @@
 #pragma once
 
-#include <deque>
 #include <vulkan/vulkan_raii.hpp>
 
 #include <renderlib/rhi/objects/Device.hpp>
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 #include <renderlib/rhi/resources/ResourcePool.hpp>
 #include <rhi/vulkan/resources/VulkanBuffer.hpp>
+#include <rhi/vulkan/resources/VulkanCommandBuffer.hpp>
+#include <rhi/vulkan/resources/VulkanCommandPool.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorPool.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSet.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSetLayout.hpp>
 #include <rhi/vulkan/resources/VulkanPipeline.hpp>
+#include <rhi/vulkan/resources/VulkanQueue.hpp>
 #include <rhi/vulkan/resources/VulkanShaderModule.hpp>
 #include <rhi/vulkan/resources/VulkanTexture.hpp>
 #include <rhi/vulkan/utils/FromVkEnums.hpp>
 #include <rhi/vulkan/utils/FromVkFlags.hpp>
 #include <rhi/vulkan/utils/MemoryUtils.hpp>
 
-#include "VulkanQueueFamily.hpp"
+#include "VulkanInstance.hpp"
 
 // Maybe move to contstructor argument in the future.
 static std::vector<const char *> debugDeviceExtentions = {};
@@ -28,7 +30,8 @@ namespace Renderlib::Object
 class VulkanDevice : public Device
 {
   public:
-    VulkanDevice(const Desc::DeviceDesc &desc, const vk::raii::PhysicalDevice &physicalDevice);
+    VulkanDevice(const Desc::DeviceCreateInfo &info, const VulkanInstance &instance,
+                 const vk::raii::PhysicalDevice &physicalDevice);
     ~VulkanDevice() = default;
 
     VulkanDevice(const VulkanDevice &) = delete;
@@ -36,9 +39,15 @@ class VulkanDevice : public Device
     VulkanDevice(VulkanDevice &) = delete;
     VulkanDevice &operator=(VulkanDevice &) = delete;
 
-    std::vector<QueueFamily *> GetQueueFamilies() override;
+    // std::vector<Desc::QueueFamilyQueryInfo> QueryQueueFamilies(Resource::AdapterHandle handle) override;
 
     // Resource creation
+    Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) override;
+
+    Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) override;
+
+    Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) override;
+
     Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) override;
     void DestoryShaderModule(Resource::ShaderModuleHandle handle) override;
 
@@ -72,11 +81,14 @@ class VulkanDevice : public Device
 
   private:
     vk::raii::Device m_device = nullptr;
-    std::deque<VulkanQueueFamily> m_queueFamilies;
 
-    const vk::raii::PhysicalDevice &m_physicalDevice;
+    const VulkanInstance *m_instance;
+    const vk::raii::PhysicalDevice m_physicalDevice;
 
     // Resource pools
+    Resource::ResourcePool<Resource::VulkanCommandPool, Resource::CommandPoolTag> m_commandPoolPool;
+    Resource::ResourcePool<Resource::VulkanCommandBuffer, Resource::CommandBufferTag> m_commandBufferPool;
+    Resource::ResourcePool<Resource::VulkanQueue, Resource::QueueTag> m_queuePool;
     Resource::ResourcePool<Resource::VulkanShaderModule, Resource::ShaderModuleTag> m_shaderModulePool;
     Resource::ResourcePool<Resource::VulkanBuffer, Resource::BufferTag> m_bufferPool;
     Resource::ResourcePool<Resource::VulkanDescriptorPool, Resource::BindGroupPoolTag> m_descriptorPoolPool;

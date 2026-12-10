@@ -85,7 +85,7 @@ inline void PrintField(const char *label, const std::string &value)
     std::cout << "  " << std::left << std::setw(kLabelWidth) << label << ": " << value << '\n';
 }
 
-inline void PrintQueueFamilies(const std::vector<AdapterQueueFamilyInfo> &families)
+inline void PrintQueueFamilies(const std::vector<QueueFamilyQueryInfo> &families)
 {
     std::cout << "\n  Queue Families (" << families.size() << ")\n";
 
@@ -117,21 +117,20 @@ inline void PrintQueueFamilies(const std::vector<AdapterQueueFamilyInfo> &famili
     std::cout << rule << '\n' << std::left;
 }
 
-inline void PrintAdapter(const Adapter &adapter, size_t index, size_t total)
+inline void PrintAdapter(Instance *instance, const AdapterQueryInfo &info, size_t index, size_t total)
 {
-    const AdapterDesc desc = adapter.GetInfo();
 
     std::cout << std::string(kRuleWidth, '=') << '\n'
               << " Adapter " << index << " of " << total << '\n'
               << std::string(kRuleWidth, '=') << '\n';
 
-    PrintField("Name", desc.name);
-    PrintField("Type", ToString(desc.type));
-    PrintField("Vendor ID", HexId(desc.vendorId));
-    PrintField("Device ID", HexId(desc.deviceId));
-    PrintField("Memory", FormatMemory(desc.dedicatedVideoMemory));
+    PrintField("Name", info.name);
+    PrintField("Type", ToString(info.type));
+    PrintField("Vendor ID", HexId(info.vendorId));
+    PrintField("Device ID", HexId(info.deviceId));
+    PrintField("Memory", FormatMemory(info.dedicatedVideoMemory));
 
-    PrintQueueFamilies(adapter.QueryQueueFamilyProperties());
+    PrintQueueFamilies(instance->QueryQueueFamilies(info.handle));
     std::cout << '\n';
 }
 
@@ -148,7 +147,7 @@ int main()
         return 1;
     }
 
-    const std::vector<Adapter *> adapters = instance->GetAdapters();
+    const std::vector<AdapterQueryInfo> adapters = instance->QueryAdapters();
 
     std::cout << "\nSystem Query\n"
               << "Adapters found: " << adapters.size() << "\n\n";
@@ -160,7 +159,7 @@ int main()
     }
 
     for (size_t i = 0; i < adapters.size(); ++i)
-        PrintAdapter(*adapters[i], i + 1, adapters.size());
+        PrintAdapter(instance.get(), adapters[i], i + 1, adapters.size());
 
     return 0;
 }

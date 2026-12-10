@@ -5,7 +5,7 @@
 namespace Renderlib::Desc
 {
 
-struct QueueDesc
+struct QueueCreateInfo
 {
     uint32_t familyIndex;
     uint32_t queueIndex;

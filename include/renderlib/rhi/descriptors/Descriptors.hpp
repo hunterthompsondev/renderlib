@@ -4,6 +4,7 @@
 #include "BindGroupDesc.hpp"
 #include "BindGroupLayoutDesc.hpp"
 #include "BufferDesc.hpp"
+#include "CommandBufferDesc.hpp"
 #include "CommandPoolDesc.hpp"
 #include "DeviceDesc.hpp"
 #include "InstanceDesc.hpp"
