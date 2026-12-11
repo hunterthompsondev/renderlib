@@ -3,11 +3,11 @@
 namespace Renderlib::Object
 {
 
-Resource::PipelineLayoutHandle VulkanDevice::CreatePipelineLayout(const Desc::PipelineLayoutDesc &desc)
+Resource::PipelineLayoutHandle VulkanDevice::CreatePipelineLayout(const Desc::PipelineLayoutCreateInfo &info)
 {
     std::vector<vk::PushConstantRange> pushConstantRanges;
-    pushConstantRanges.reserve(desc.pushConstantRanges.size());
-    for (const auto &range : desc.pushConstantRanges)
+    pushConstantRanges.reserve(info.pushConstantRanges.size());
+    for (const auto &range : info.pushConstantRanges)
     {
         vk::PushConstantRange vkRange{};
         vkRange.setOffset(range.offset).setSize(range.size).setStageFlags(ToVk(range.shaderStageFlags));
@@ -16,8 +16,8 @@ Resource::PipelineLayoutHandle VulkanDevice::CreatePipelineLayout(const Desc::Pi
     }
 
     std::vector<vk::DescriptorSetLayout> descriptorSetLayouts;
-    descriptorSetLayouts.reserve(desc.bindGroups.size());
-    for (const auto handle : desc.bindGroups)
+    descriptorSetLayouts.reserve(info.bindGroups.size());
+    for (const auto handle : info.bindGroups)
     {
         vk::DescriptorSetLayout set = m_descriptorSetLayoutPool.Get(handle)->layout;
         descriptorSetLayouts.push_back(set);
@@ -39,12 +39,12 @@ void VulkanDevice::DestroyPipelineLayout(Resource::PipelineLayoutHandle handle)
     m_pipelineLayoutPool.Destroy(handle);
 }
 
-Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc)
+Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc::GraphicsPipelineCreateInfo &info)
 {
     // Shader stage config
     std::vector<vk::PipelineShaderStageCreateInfo> shaderStageCreateInfos;
-    shaderStageCreateInfos.reserve(desc.shaderStages.size());
-    for (const auto &stageDesc : desc.shaderStages)
+    shaderStageCreateInfos.reserve(info.shaderStages.size());
+    for (const auto &stageDesc : info.shaderStages)
     {
         vk::ShaderStageFlagBits stage =
             static_cast<vk::ShaderStageFlagBits>(static_cast<vk::ShaderStageFlags::MaskType>(ToVk(stageDesc.stage)));
@@ -57,14 +57,14 @@ Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc
     }
 
     // Input assembler
-    vk::PrimitiveTopology topology = ToVk(desc.vertexLayout.topology);
+    vk::PrimitiveTopology topology = ToVk(info.inputAssembler.topology);
 
     vk::VertexInputBindingDescription vertexBindingDesc{};
-    vertexBindingDesc.setBinding(0).setStride(desc.vertexLayout.stride).setInputRate(vk::VertexInputRate::eVertex);
+    vertexBindingDesc.setBinding(0).setStride(info.inputAssembler.stride).setInputRate(vk::VertexInputRate::eVertex);
 
     std::vector<vk::VertexInputAttributeDescription> vertexAttributes;
-    vertexAttributes.reserve(desc.vertexLayout.attributes.size());
-    for (const auto attribute : desc.vertexLayout.attributes)
+    vertexAttributes.reserve(info.inputAssembler.attributes.size());
+    for (const auto attribute : info.inputAssembler.attributes)
     {
         vk::Format format = ToVk(attribute.format);
 
@@ -82,40 +82,40 @@ Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc
     inputAssemblyCreateInfo.setTopology(topology);
 
     // Rasterization
-    vk::CullModeFlags cullMode = ToVk(desc.rasterizer.cullModeFlags);
-    vk::PolygonMode polygonMode = ToVk(desc.rasterizer.polygonMode);
-    vk::FrontFace frontFace = ToVk(desc.rasterizer.frontFace);
+    vk::CullModeFlags cullMode = ToVk(info.rasterizer.cullModeFlags);
+    vk::PolygonMode polygonMode = ToVk(info.rasterizer.polygonMode);
+    vk::FrontFace frontFace = ToVk(info.rasterizer.frontFace);
 
     vk::PipelineViewportStateCreateInfo viewportStateCreateInfo{};
     viewportStateCreateInfo.setViewportCount(1).setScissorCount(1);
 
     vk::PipelineRasterizationStateCreateInfo rasterizer{};
-    rasterizer.setDepthClampEnable(desc.rasterizer.depthClamp)
-        .setRasterizerDiscardEnable(desc.rasterizer.discard)
+    rasterizer.setDepthClampEnable(info.rasterizer.depthClamp)
+        .setRasterizerDiscardEnable(info.rasterizer.discard)
         .setPolygonMode(polygonMode)
         .setCullMode(cullMode)
         .setFrontFace(frontFace)
-        .setDepthBiasEnable(desc.rasterizer.depthBias)
-        .setLineWidth(desc.rasterizer.lineWidth);
+        .setDepthBiasEnable(info.rasterizer.depthBias)
+        .setLineWidth(info.rasterizer.lineWidth);
 
     vk::PipelineMultisampleStateCreateInfo multisampling{};
     multisampling.setRasterizationSamples(vk::SampleCountFlagBits::e1).setSampleShadingEnable(vk::False);
 
     // Attachments config
-    vk::CompareOp depthCompareOp = ToVk(desc.depth.compareOp);
+    vk::CompareOp depthCompareOp = ToVk(info.depthAttachment.compareOp);
 
     vk::PipelineDepthStencilStateCreateInfo depthStencilCreateInfo{};
-    depthStencilCreateInfo.setDepthTestEnable(desc.depth.test)
-        .setDepthWriteEnable(desc.depth.write)
+    depthStencilCreateInfo.setDepthTestEnable(info.depthAttachment.test)
+        .setDepthWriteEnable(info.depthAttachment.write)
         .setDepthCompareOp(depthCompareOp)
-        .setDepthBoundsTestEnable(desc.depth.boundsTest)
-        .setStencilTestEnable(desc.depth.stencilTest);
+        .setDepthBoundsTestEnable(info.depthAttachment.boundsTest)
+        .setStencilTestEnable(info.depthAttachment.stencilTest);
 
     vk::PipelineColorBlendAttachmentState colorBlendAttachmentState;
     colorBlendAttachmentState.setColorWriteMask(vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
                                                 vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA);
     // TODO: find a better implementation
-    switch (desc.blendMode)
+    switch (info.colorAttachments.blendMode)
     {
     case Type::BlendMode::Opaque:
         colorBlendAttachmentState.setBlendEnable(vk::False);
@@ -146,7 +146,7 @@ Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc
         break;
     }
 
-    std::vector<vk::PipelineColorBlendAttachmentState> colorBlendAttachmentStates(desc.colorFormats.size(),
+    std::vector<vk::PipelineColorBlendAttachmentState> colorBlendAttachmentStates(info.colorAttachments.formats.size(),
                                                                                   colorBlendAttachmentState);
 
     vk::PipelineColorBlendStateCreateInfo colorBlendInfo{};
@@ -164,8 +164,8 @@ Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc
 
     // Pipeline creation
     std::vector<vk::Format> colorFormats;
-    colorFormats.reserve(desc.colorFormats.size());
-    for (Type::Format format : desc.colorFormats)
+    colorFormats.reserve(info.colorAttachments.formats.size());
+    for (Type::Format format : info.colorAttachments.formats)
     {
         colorFormats.push_back(ToVk(format));
     }
@@ -173,12 +173,14 @@ Resource::GraphicsPipelineHandle VulkanDevice::CreateGraphicsPipeline(const Desc
     vk::PipelineRenderingCreateInfo renderingCreateInfo{};
     // TODO: more elegant solution
     renderingCreateInfo.setColorAttachmentFormats(colorFormats)
-        .setDepthAttachmentFormat(desc.depthFormat != Type::Format::Undefined ? ToVk(desc.depthFormat)
-                                                                              : vk::Format::eUndefined)
-        .setStencilAttachmentFormat(desc.depthFormat == Type::Format::D32FloatS8Uint ? ToVk(desc.depthFormat)
-                                                                                     : vk::Format::eUndefined);
+        .setDepthAttachmentFormat(info.depthAttachment.format != Type::Format::Undefined
+                                      ? ToVk(info.depthAttachment.format)
+                                      : vk::Format::eUndefined)
+        .setStencilAttachmentFormat(info.depthAttachment.format == Type::Format::D32FloatS8Uint
+                                        ? ToVk(info.depthAttachment.format)
+                                        : vk::Format::eUndefined);
 
-    vk::PipelineLayout pipelineLayout = m_pipelineLayoutPool.Get(desc.layout)->layout;
+    vk::PipelineLayout pipelineLayout = m_pipelineLayoutPool.Get(info.layout)->layout;
 
     vk::GraphicsPipelineCreateInfo pipelineCreateInfo{};
     pipelineCreateInfo.setStages(shaderStageCreateInfos)

@@ -3,10 +3,10 @@
 namespace Renderlib::Object
 {
 
-Resource::ShaderModuleHandle VulkanDevice::CreateShaderModule(const Desc::ShaderModuleDesc &desc)
+Resource::ShaderModuleHandle VulkanDevice::CreateShaderModule(const Desc::ShaderModuleCreateInfo &info)
 {
-    std::span<const uint32_t> words(reinterpret_cast<const uint32_t *>(desc.code.data()),
-                                    desc.code.size() / sizeof(uint32_t));
+    std::span<const uint32_t> words(reinterpret_cast<const uint32_t *>(info.code.data()),
+                                    info.code.size() / sizeof(uint32_t));
 
     vk::ShaderModuleCreateInfo moduleCreateInfo{};
     moduleCreateInfo.setCode(words);

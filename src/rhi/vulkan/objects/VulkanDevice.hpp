@@ -39,8 +39,6 @@ class VulkanDevice : public Device
     VulkanDevice(VulkanDevice &) = delete;
     VulkanDevice &operator=(VulkanDevice &) = delete;
 
-    // std::vector<Desc::QueueFamilyQueryInfo> QueryQueueFamilies(Resource::AdapterHandle handle) override;
-
     // Resource creation
     Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) override;
 
@@ -48,10 +46,10 @@ class VulkanDevice : public Device
 
     Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) override;
 
-    Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) override;
+    Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) override;
     void DestoryShaderModule(Resource::ShaderModuleHandle handle) override;
 
-    Resource::BufferHandle CreateBuffer(const Desc::BufferDesc &desc) override;
+    Resource::BufferHandle CreateBuffer(const Desc::BufferCreateInfo &info) override;
     void DestroyBuffer(Resource::BufferHandle handle) override;
     void *Map(Resource::BufferHandle handle) override;
     void Unmap(Resource::BufferHandle handle) override;
@@ -62,21 +60,21 @@ class VulkanDevice : public Device
     void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) override;
     void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) override;
 
-    Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutDesc &desc) override;
+    Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) override;
     void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) override;
 
-    Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupDesc &desc) override;
+    Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupCreateInfo &info) override;
     void DestoryBindGroup(Resource::BindGroupHandle handle) override;
     void WriteBindGroup(const Desc::BindGroupWriteInfo &info) override;
 
-    Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutDesc &desc) override;
+    Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutCreateInfo &info) override;
     void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) override;
-    Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) override;
+    Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineCreateInfo &info) override;
     void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) override;
 
-    Resource::TextureHandle CreateTexture(const Desc::TextureDesc &desc) override;
+    Resource::TextureHandle CreateTexture(const Desc::TextureCreateInfo &info) override;
     void DestroyTexture(Resource::TextureHandle handle) override;
-    Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewDesc &desc) override;
+    Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) override;
     void DestroyTextureView(Resource::TextureViewHandle handle) override;
 
   private:

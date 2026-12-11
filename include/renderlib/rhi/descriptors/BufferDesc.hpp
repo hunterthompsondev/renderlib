@@ -8,7 +8,7 @@
 namespace Renderlib::Desc
 {
 
-struct BufferDesc
+struct BufferCreateInfo
 {
     Type::MemoryPropertyFlags memoryPropertyFlags;
     Type::BufferUsageFlags bufferUsageFlags;

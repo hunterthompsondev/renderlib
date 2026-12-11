@@ -1,6 +1,5 @@
 #pragma once
 
-#include "renderlib/rhi/types/MemoryTypes.hpp"
 #include <cstdint>
 
 #include <string_view>
@@ -13,28 +12,28 @@
 namespace Renderlib::Desc
 {
 
-struct PipelineShaderStageDesc
+struct PipelineShaderStageCreateInfo
 {
     Resource::ShaderModuleHandle module;
     Type::ShaderStageFlags stage;
     std::string_view entrypoint = "main";
 };
 
-struct PipelineVertexAttributeDesc
+struct PipelineVertexAttribute
 {
     uint32_t location;
     uint32_t offset;
     Type::Format format;
 };
 
-struct PipelineVertexLayoutDesc
+struct PipelineInputAssemblerCreateInfo
 {
     Type::PrimitiveTopology topology;
     uint32_t stride;
-    std::vector<PipelineVertexAttributeDesc> attributes;
+    std::vector<PipelineVertexAttribute> attributes;
 };
 
-struct PipelineRasterizerDesc
+struct PipelineRasterizerCreateInfo
 {
     bool depthClamp = false;
     bool depthBias = false;
@@ -45,13 +44,20 @@ struct PipelineRasterizerDesc
     Type::FrontFace frontFace = Type::FrontFace::CounterClockwise;
 };
 
-struct PipelineDepthDesc
+struct PipelineDepthAttachmentCreateInfo
 {
     bool test = true;
     bool write = true;
     bool boundsTest = false;
     bool stencilTest = false;
     Type::CompareOp compareOp = Type::CompareOp::Less;
+    Type::Format format = Type::Format::D32Float;
+};
+
+struct PipelineColorAttachmentsCreateInfo
+{
+    Type::BlendMode blendMode = Type::BlendMode::Opaque;
+    std::vector<Type::Format> formats = {Type::Format::RGBA8Unorm};
 };
 
 struct PipelinePushConstantRange
@@ -61,35 +67,21 @@ struct PipelinePushConstantRange
     Type::ShaderStageFlags shaderStageFlags;
 };
 
-struct PipelineLayoutDesc
+struct PipelineLayoutCreateInfo
 {
     std::vector<Resource::BindGroupLayoutHandle> bindGroups;
     std::vector<PipelinePushConstantRange> pushConstantRanges;
 };
 
-struct GraphicsPipelineDesc
+struct GraphicsPipelineCreateInfo
 {
-    std::vector<PipelineShaderStageDesc> shaderStages;
     Resource::PipelineLayoutHandle layout;
+    std::vector<PipelineShaderStageCreateInfo> shaderStages;
 
-    PipelineVertexLayoutDesc vertexLayout = {
-        .topology = Type::PrimitiveTopology::TriangleList,
-        .stride = sizeof(float) * 8,
-        .attributes =
-            {
-                {.location = 0, .offset = 0, .format = Type::Format::RGB32Float},
-                {.location = 1, .offset = sizeof(float) * 3, .format = Type::Format::RG32Float},
-                {.location = 2, .offset = sizeof(float) * 5, .format = Type::Format::RGB32Float},
-
-            },
-
-    };
-    PipelineRasterizerDesc rasterizer;
-    PipelineDepthDesc depth;
-
-    Type::BlendMode blendMode = Type::BlendMode::Opaque;
-    std::vector<Type::Format> colorFormats = {Type::Format::RGBA8Unorm};
-    Type::Format depthFormat = {Type::Format::D32Float};
+    PipelineInputAssemblerCreateInfo inputAssembler;
+    PipelineRasterizerCreateInfo rasterizer;
+    PipelineDepthAttachmentCreateInfo depthAttachment;
+    PipelineColorAttachmentsCreateInfo colorAttachments;
 };
 
 } // namespace Renderlib::Desc

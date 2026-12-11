@@ -8,7 +8,7 @@
 namespace Renderlib::Desc
 {
 
-struct TextureDesc
+struct TextureCreateInfo
 {
     Type::TextureType type = Type::TextureType::Texture2D;
     Type::TextureUsageFlags usageFlags = Type::TextureUsageFlags::Sampled | Type::TextureUsageFlags::TransferDst;
@@ -25,7 +25,7 @@ struct TextureDesc
     bool cubeCompatible = false;
 };
 
-struct TextureViewDesc
+struct TextureViewCreateInfo
 {
     Resource::TextureHandle sourceTexture;
     Type::TextureViewType type = Type::TextureViewType::Texture2D;

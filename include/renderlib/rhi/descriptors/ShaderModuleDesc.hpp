@@ -5,7 +5,7 @@
 namespace Renderlib::Desc
 {
 
-struct ShaderModuleDesc
+struct ShaderModuleCreateInfo
 {
     std::span<const std::byte> code;
 };

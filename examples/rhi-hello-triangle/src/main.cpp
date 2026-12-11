@@ -117,6 +117,7 @@ int main()
     });
 
     GraphicsPipelineHandle graphicsPipeline = device->CreateGraphicsPipeline({
+        .layout = graphicsPipelineLayout,
         .shaderStages =
             {
                 {
@@ -128,10 +129,15 @@ int main()
                     .stage = ShaderStageFlags::Fragment,
                 },
             },
-        .layout = graphicsPipelineLayout,
-        .vertexLayout =
+        .inputAssembler =
             {
                 .topology = PrimitiveTopology::TriangleList,
+                .attributes =
+                    {
+                        {.location = 0, .offset = 0, .format = Format::RGB32Float},
+                        {.location = 1, .offset = 12, .format = Format::RG32Float},
+                        {.location = 2, .offset = 20, .format = Format::RGB32Float},
+                    },
             },
     });
 

@@ -32,7 +32,7 @@ struct BindGroupWriteInfo
     std::vector<BindWriteInfo> bindings;
 };
 
-struct BindGroupDesc
+struct BindGroupCreateInfo
 {
     Resource::BindGroupLayoutHandle layout;
     Resource::BindGroupPoolHandle pool;

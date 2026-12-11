@@ -3,11 +3,11 @@
 namespace Renderlib::Object
 {
 
-Resource::BindGroupLayoutHandle VulkanDevice::CreateBindGroupLayout(const Desc::BindGroupLayoutDesc &desc)
+Resource::BindGroupLayoutHandle VulkanDevice::CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info)
 {
     std::vector<vk::DescriptorSetLayoutBinding> bindings;
-    bindings.reserve(desc.bindings.size());
-    for (const auto &binding : desc.bindings)
+    bindings.reserve(info.bindings.size());
+    for (const auto &binding : info.bindings)
     {
         vk::DescriptorSetLayoutBinding vkBinding{};
         vkBinding.setBinding(binding.binding)

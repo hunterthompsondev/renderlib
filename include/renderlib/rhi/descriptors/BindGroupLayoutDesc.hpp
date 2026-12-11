@@ -11,7 +11,7 @@
 namespace Renderlib::Desc
 {
 
-struct BindLayoutDesc
+struct BindLayoutCreateInfo
 {
     uint32_t binding;
     Type::BindType type;
@@ -19,9 +19,9 @@ struct BindLayoutDesc
     uint32_t count = 1;
 };
 
-struct BindGroupLayoutDesc
+struct BindGroupLayoutCreateInfo
 {
-    std::vector<BindLayoutDesc> bindings;
+    std::vector<BindLayoutCreateInfo> bindings;
 };
 
 } // namespace Renderlib::Desc

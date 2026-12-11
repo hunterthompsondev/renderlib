@@ -2,15 +2,15 @@
 
 namespace Renderlib::Object
 {
-Resource::TextureHandle VulkanDevice::CreateTexture(const Desc::TextureDesc &desc)
+Resource::TextureHandle VulkanDevice::CreateTexture(const Desc::TextureCreateInfo &info)
 {
-    vk::ImageType type = ToVk(desc.type);
-    vk::Format format = ToVk(desc.format);
-    vk::ImageUsageFlags usageFlags = ToVk(desc.usageFlags);
-    vk::MemoryPropertyFlags memoryPropertyFlags = ToVk(desc.memoryPropertyFlags);
+    vk::ImageType type = ToVk(info.type);
+    vk::Format format = ToVk(info.format);
+    vk::ImageUsageFlags usageFlags = ToVk(info.usageFlags);
+    vk::MemoryPropertyFlags memoryPropertyFlags = ToVk(info.memoryPropertyFlags);
 
     vk::ImageCreateFlags imageCreateFlags{};
-    if (desc.cubeCompatible)
+    if (info.cubeCompatible)
     {
         imageCreateFlags |= vk::ImageCreateFlagBits::eCubeCompatible;
     }
@@ -19,9 +19,9 @@ Resource::TextureHandle VulkanDevice::CreateTexture(const Desc::TextureDesc &des
     imageCreateInfo.setFlags(imageCreateFlags)
         .setImageType(type)
         .setFormat(format)
-        .setExtent(vk::Extent3D{desc.width, desc.height, desc.depth})
-        .setMipLevels(desc.mipLevels)
-        .setArrayLayers(desc.arrayLayers)
+        .setExtent(vk::Extent3D{info.width, info.height, info.depth})
+        .setMipLevels(info.mipLevels)
+        .setArrayLayers(info.arrayLayers)
         .setSamples(vk::SampleCountFlagBits::e1)
         .setTiling(vk::ImageTiling::eOptimal)
         .setUsage(usageFlags)
@@ -51,20 +51,20 @@ void VulkanDevice::DestroyTexture(Resource::TextureHandle handle)
     m_texturePool.Destroy(handle);
 }
 
-Resource::TextureViewHandle VulkanDevice::CreateTextureView(const Desc::TextureViewDesc &desc)
+Resource::TextureViewHandle VulkanDevice::CreateTextureView(const Desc::TextureViewCreateInfo &info)
 {
-    vk::ImageViewType type = ToVk(desc.type);
-    vk::Format format = ToVk(desc.format);
-    vk::ImageAspectFlags aspectFlags = ToVk(desc.aspectFlags);
+    vk::ImageViewType type = ToVk(info.type);
+    vk::Format format = ToVk(info.format);
+    vk::ImageAspectFlags aspectFlags = ToVk(info.aspectFlags);
 
     vk::ImageSubresourceRange subresourceRange{};
     subresourceRange.setAspectMask(aspectFlags)
-        .setBaseMipLevel(desc.baseMipLevel)
-        .setLevelCount(desc.mipLevels)
-        .setBaseArrayLayer(desc.baseArrayLayer)
-        .setLayerCount(desc.arrayLayers);
+        .setBaseMipLevel(info.baseMipLevel)
+        .setLevelCount(info.mipLevels)
+        .setBaseArrayLayer(info.baseArrayLayer)
+        .setLayerCount(info.arrayLayers);
 
-    vk::Image image = m_texturePool.Get(desc.sourceTexture)->image;
+    vk::Image image = m_texturePool.Get(info.sourceTexture)->image;
 
     vk::ImageViewCreateInfo viewCreateInfo{};
     viewCreateInfo.setImage(image).setViewType(type).setFormat(format).setSubresourceRange(subresourceRange);

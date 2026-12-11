@@ -3,10 +3,10 @@
 namespace Renderlib::Object
 {
 
-Resource::BindGroupHandle VulkanDevice::CreateBindGroup(const Desc::BindGroupDesc &desc)
+Resource::BindGroupHandle VulkanDevice::CreateBindGroup(const Desc::BindGroupCreateInfo &info)
 {
-    vk::DescriptorSetLayout layout = m_descriptorSetLayoutPool.Get(desc.layout)->layout;
-    vk::DescriptorPool pool = m_descriptorPoolPool.Get(desc.pool)->pool;
+    vk::DescriptorSetLayout layout = m_descriptorSetLayoutPool.Get(info.layout)->layout;
+    vk::DescriptorPool pool = m_descriptorPoolPool.Get(info.pool)->pool;
 
     vk::DescriptorSetAllocateInfo descriptorSetAllocateInfo{};
     descriptorSetAllocateInfo.setDescriptorPool(pool).setSetLayouts(layout);

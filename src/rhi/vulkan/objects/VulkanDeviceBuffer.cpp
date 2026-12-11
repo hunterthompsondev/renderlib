@@ -3,17 +3,17 @@
 namespace Renderlib::Object
 {
 
-Resource::BufferHandle VulkanDevice::CreateBuffer(const Desc::BufferDesc &desc)
+Resource::BufferHandle VulkanDevice::CreateBuffer(const Desc::BufferCreateInfo &info)
 {
     // Translate flags/enums to Vulkan
-    vk::DeviceSize size = desc.size;
-    vk::MemoryPropertyFlags memoryPropertyFlags = ToVk(desc.memoryPropertyFlags);
-    vk::BufferUsageFlags bufferUsageFlags = ToVk(desc.bufferUsageFlags);
+    vk::DeviceSize size = info.size;
+    vk::MemoryPropertyFlags memoryPropertyFlags = ToVk(info.memoryPropertyFlags);
+    vk::BufferUsageFlags bufferUsageFlags = ToVk(info.bufferUsageFlags);
 
     // Buffer creation
     vk::BufferCreateInfo bufferCreateInfo{};
-    bufferCreateInfo.setSize(desc.size)
-        .setUsage(ToVk(desc.bufferUsageFlags))
+    bufferCreateInfo.setSize(info.size)
+        .setUsage(ToVk(info.bufferUsageFlags))
         .setSharingMode(vk::SharingMode::eExclusive);
 
     vk::raii::Buffer buffer(m_device, bufferCreateInfo);

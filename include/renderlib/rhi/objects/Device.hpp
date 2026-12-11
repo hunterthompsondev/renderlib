@@ -18,7 +18,7 @@ namespace Renderlib::Object
 class Device
 {
   public:
-    Device(const Desc::DeviceCreateInfo &desc);
+    Device(const Desc::DeviceCreateInfo &info);
     virtual ~Device() = default;
 
     Device(const Device &) = delete;
@@ -33,10 +33,10 @@ class Device
 
     virtual Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) = 0;
 
-    virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleDesc &desc) = 0;
+    virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) = 0;
     virtual void DestoryShaderModule(Resource::ShaderModuleHandle handle) = 0;
 
-    virtual Resource::BufferHandle CreateBuffer(const Desc::BufferDesc &desc) = 0;
+    virtual Resource::BufferHandle CreateBuffer(const Desc::BufferCreateInfo &info) = 0;
     virtual void DestroyBuffer(Resource::BufferHandle handle) = 0;
     virtual void *Map(Resource::BufferHandle handle) = 0;
     virtual void Unmap(Resource::BufferHandle handle) = 0;
@@ -47,21 +47,21 @@ class Device
     virtual void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
     virtual void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
 
-    virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutDesc &desc) = 0;
+    virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) = 0;
     virtual void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
 
-    virtual Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupDesc &desc) = 0;
+    virtual Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupCreateInfo &info) = 0;
     virtual void DestoryBindGroup(Resource::BindGroupHandle handle) = 0;
     virtual void WriteBindGroup(const Desc::BindGroupWriteInfo &info) = 0;
 
-    virtual Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutDesc &desc) = 0;
+    virtual Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutCreateInfo &info) = 0;
     virtual void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) = 0;
-    virtual Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineDesc &desc) = 0;
+    virtual Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineCreateInfo &info) = 0;
     virtual void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) = 0;
 
-    virtual Resource::TextureHandle CreateTexture(const Desc::TextureDesc &desc) = 0;
+    virtual Resource::TextureHandle CreateTexture(const Desc::TextureCreateInfo &info) = 0;
     virtual void DestroyTexture(Resource::TextureHandle handle) = 0;
-    virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewDesc &desc) = 0;
+    virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) = 0;
     virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
 };
 
