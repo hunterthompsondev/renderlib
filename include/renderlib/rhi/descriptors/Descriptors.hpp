@@ -11,5 +11,7 @@
 #include "PipelineDesc.hpp"
 #include "QueueDesc.hpp"
 #include "QueueFamilyDesc.hpp"
+#include "RecordingDesc.hpp"
+#include "RenderingDesc.hpp"
 #include "ShaderModuleDesc.hpp"
 #include "TextureDesc.hpp"

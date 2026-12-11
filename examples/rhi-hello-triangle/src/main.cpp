@@ -27,6 +27,7 @@ int main()
     QueueFamilyQueryInfo queueFamily = instance->QueryQueueFamilies(adapter.handle)[0];
     CommandPoolHandle commandPool = device->CreateCommandPool({.familyIndex = queueFamily.index, .transient = true});
     QueueHandle queue = device->CreateQueue({.familyIndex = queueFamily.index, .queueIndex = 0});
+    CommandBufferHandle commandBuffer = device->CreateCommandBuffer({.pool = commandPool});
 
     std::vector<std::byte> fragBytecode = loadFile("resources/shaders/triangle.frag.spv");
     std::vector<std::byte> vertBytecode = loadFile("resources/shaders/triangle.vert.spv");
@@ -141,8 +142,34 @@ int main()
             },
     });
 
-    TextureHandle texture = device->CreateTexture({.width = 1024, .height = 1024});
+    TextureHandle texture =
+        device->CreateTexture({.usageFlags = TextureUsageFlags::ColorAttachment, .width = 1024, .height = 1024});
     TextureViewHandle textureView = device->CreateTextureView({.sourceTexture = texture});
+
+    TextureHandle depthTexture = device->CreateTexture(
+        {.usageFlags = TextureUsageFlags::DepthStencil, .format = Format::D32Float, .width = 1024, .height = 1024});
+    TextureViewHandle depthTextureView = device->CreateTextureView(
+        {.sourceTexture = depthTexture, .aspectFlags = TextureAspectFlags::Depth, .format = Format::D32Float});
+
+    device->BeginRecording({.commandBuffer = commandBuffer});
+    device->BeginRendering({
+        .commandBuffer = commandBuffer,
+        .width = 1024,
+        .height = 1024,
+        .colorAttachments =
+            {
+                {
+                    .view = textureView,
+                },
+            },
+        .depthAttachment =
+            {
+                .view = depthTextureView,
+            },
+    });
+
+    device->EndRendering({.commandBuffer = commandBuffer});
+    device->EndRecording({.commandBuffer = commandBuffer});
 
     return 0;
 }

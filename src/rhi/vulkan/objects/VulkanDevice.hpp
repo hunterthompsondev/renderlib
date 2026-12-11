@@ -77,6 +77,13 @@ class VulkanDevice : public Device
     Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) override;
     void DestroyTextureView(Resource::TextureViewHandle handle) override;
 
+    // Command execution
+    void BeginRendering(const Desc::BeginRenderingInfo &info) override;
+    void EndRendering(const Desc::EndRenderingInfo &info) override;
+
+    void BeginRecording(const Desc::BeginRecordingInfo &info) override;
+    void EndRecording(const Desc::EndRecordingInfo &info) override;
+
   private:
     vk::raii::Device m_device = nullptr;
 

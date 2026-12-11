@@ -143,7 +143,7 @@ constexpr std::array TextureUsageFlagsTable = {
     FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eSampled,
                                                               Type::TextureUsageFlags::Sampled},
     FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eColorAttachment,
-                                                              Type::TextureUsageFlags::RenderTarget},
+                                                              Type::TextureUsageFlags::ColorAttachment},
     FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eDepthStencilAttachment,
                                                               Type::TextureUsageFlags::DepthStencil},
     FlagPair<vk::ImageUsageFlagBits, Type::TextureUsageFlags>{vk::ImageUsageFlagBits::eStorage,

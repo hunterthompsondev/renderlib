@@ -9,6 +9,8 @@
 #include <renderlib/rhi/descriptors/PipelineDesc.hpp>
 #include <renderlib/rhi/descriptors/QueueDesc.hpp>
 #include <renderlib/rhi/descriptors/QueueFamilyDesc.hpp>
+#include <renderlib/rhi/descriptors/RecordingDesc.hpp>
+#include <renderlib/rhi/descriptors/RenderingDesc.hpp>
 #include <renderlib/rhi/descriptors/ShaderModuleDesc.hpp>
 #include <renderlib/rhi/descriptors/TextureDesc.hpp>
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
@@ -63,6 +65,13 @@ class Device
     virtual void DestroyTexture(Resource::TextureHandle handle) = 0;
     virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) = 0;
     virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
+
+    // Command execution
+    virtual void BeginRendering(const Desc::BeginRenderingInfo &info) = 0;
+    virtual void EndRendering(const Desc::EndRenderingInfo &info) = 0;
+
+    virtual void BeginRecording(const Desc::BeginRecordingInfo &info) = 0;
+    virtual void EndRecording(const Desc::EndRecordingInfo &info) = 0;
 };
 
 } // namespace Renderlib::Object

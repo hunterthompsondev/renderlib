@@ -46,4 +46,17 @@ enum class CompareOp : uint8_t
     Less,
 };
 
+enum class AttachmentLoadOp : uint8_t
+{
+    Load,
+    Clear,
+    DontCare,
+};
+
+enum class AttachmentStoreOp : uint8_t
+{
+    Store,
+    DontCare,
+};
+
 } // namespace Renderlib::Type

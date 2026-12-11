@@ -1,5 +1,7 @@
 #pragma once
 
+#include "renderlib/rhi/types/MiscTypes.hpp"
+#include "vulkan/vulkan.hpp"
 #include <vulkan/vulkan_raii.hpp>
 
 #include <renderlib/rhi/types/Types.hpp>
@@ -340,6 +342,66 @@ constexpr Type::TextureViewType FromVk(vk::ImageViewType t)
     case vk::ImageViewType::eCubeArray:
         return Type::TextureViewType::TextureCubeArray;
     }
+}
+
+constexpr vk::AttachmentStoreOp ToVk(Type::AttachmentStoreOp t)
+{
+    switch (t)
+    {
+    case Type::AttachmentStoreOp::Store:
+        return vk::AttachmentStoreOp::eStore;
+    case Type::AttachmentStoreOp::DontCare:
+        return vk::AttachmentStoreOp::eDontCare;
+    }
+
+    return vk::AttachmentStoreOp::eDontCare;
+}
+
+constexpr Type::AttachmentStoreOp FromVk(vk::AttachmentStoreOp t)
+{
+    switch (t)
+    {
+    case vk::AttachmentStoreOp::eStore:
+        return Type::AttachmentStoreOp::Store;
+    case vk::AttachmentStoreOp::eDontCare:
+        return Type::AttachmentStoreOp::DontCare;
+    default:
+        break;
+    }
+
+    return Type::AttachmentStoreOp::DontCare;
+}
+
+constexpr vk::AttachmentLoadOp ToVk(Type::AttachmentLoadOp t)
+{
+    switch (t)
+    {
+    case Type::AttachmentLoadOp::Load:
+        return vk::AttachmentLoadOp::eLoad;
+    case Type::AttachmentLoadOp::Clear:
+        return vk::AttachmentLoadOp::eClear;
+    case Type::AttachmentLoadOp::DontCare:
+        return vk::AttachmentLoadOp::eDontCare;
+    }
+
+    return vk::AttachmentLoadOp::eDontCare;
+}
+
+constexpr Type::AttachmentLoadOp FromVk(vk::AttachmentLoadOp t)
+{
+    switch (t)
+    {
+    case vk::AttachmentLoadOp::eLoad:
+        return Type::AttachmentLoadOp::Load;
+    case vk::AttachmentLoadOp::eClear:
+        return Type::AttachmentLoadOp::Clear;
+    case vk::AttachmentLoadOp::eDontCare:
+        return Type::AttachmentLoadOp::DontCare;
+    default:
+        break;
+    }
+
+    return Type::AttachmentLoadOp::DontCare;
 }
 
 } // namespace Renderlib

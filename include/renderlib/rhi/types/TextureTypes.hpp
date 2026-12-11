@@ -28,7 +28,7 @@ enum class TextureViewType : uint8_t
 enum class TextureUsageFlags : uint8_t
 {
     Sampled = 1 << 0,
-    RenderTarget = 1 << 1,
+    ColorAttachment = 1 << 1,
     DepthStencil = 1 << 2,
     Storage = 1 << 3,
     TransferSrc = 1 << 4,
