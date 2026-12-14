@@ -171,5 +171,7 @@ int main()
     device->EndRendering({.commandBuffer = commandBuffer});
     device->EndRecording({.commandBuffer = commandBuffer});
 
+    FenceHandle fence = device->CreateFence({});
+
     return 0;
 }

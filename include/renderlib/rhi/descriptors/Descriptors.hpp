@@ -7,6 +7,7 @@
 #include "CommandBufferDesc.hpp"
 #include "CommandPoolDesc.hpp"
 #include "DeviceDesc.hpp"
+#include "FenceDesc.hpp"
 #include "InstanceDesc.hpp"
 #include "PipelineDesc.hpp"
 #include "QueueDesc.hpp"

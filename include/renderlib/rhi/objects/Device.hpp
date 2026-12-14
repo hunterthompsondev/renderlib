@@ -6,6 +6,7 @@
 #include <renderlib/rhi/descriptors/CommandBufferDesc.hpp>
 #include <renderlib/rhi/descriptors/CommandPoolDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
+#include <renderlib/rhi/descriptors/FenceDesc.hpp>
 #include <renderlib/rhi/descriptors/PipelineDesc.hpp>
 #include <renderlib/rhi/descriptors/QueueDesc.hpp>
 #include <renderlib/rhi/descriptors/QueueFamilyDesc.hpp>
@@ -66,12 +67,17 @@ class Device
     virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) = 0;
     virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
 
+    virtual Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) = 0;
+    virtual void DestroyFence(Resource::FenceHandle handle) = 0;
+
     // Command execution
     virtual void BeginRendering(const Desc::BeginRenderingInfo &info) = 0;
     virtual void EndRendering(const Desc::EndRenderingInfo &info) = 0;
 
     virtual void BeginRecording(const Desc::BeginRecordingInfo &info) = 0;
     virtual void EndRecording(const Desc::EndRecordingInfo &info) = 0;
+
+    virtual void FenceWait(const Desc::FenceWaitInfo &info) = 0;
 };
 
 } // namespace Renderlib::Object

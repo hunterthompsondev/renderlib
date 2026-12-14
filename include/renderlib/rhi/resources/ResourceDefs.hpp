@@ -19,6 +19,7 @@ struct PipelineLayoutTag; using PipelineLayoutHandle = Handle<PipelineLayoutTag>
 struct GraphicsPipelineTag; using GraphicsPipelineHandle= Handle<GraphicsPipelineTag>;
 struct TextureTag; using TextureHandle = Handle<TextureTag>;
 struct TextureViewTag; using TextureViewHandle = Handle<TextureViewTag>;
+struct FenceTag; using FenceHandle = Handle<FenceTag>;
 // clang-format on
 
 } // namespace Renderlib::Resource

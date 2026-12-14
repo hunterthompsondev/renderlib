@@ -11,6 +11,7 @@
 #include <rhi/vulkan/resources/VulkanDescriptorPool.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSet.hpp>
 #include <rhi/vulkan/resources/VulkanDescriptorSetLayout.hpp>
+#include <rhi/vulkan/resources/VulkanFence.hpp>
 #include <rhi/vulkan/resources/VulkanPipeline.hpp>
 #include <rhi/vulkan/resources/VulkanQueue.hpp>
 #include <rhi/vulkan/resources/VulkanShaderModule.hpp>
@@ -77,12 +78,17 @@ class VulkanDevice : public Device
     Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) override;
     void DestroyTextureView(Resource::TextureViewHandle handle) override;
 
+    Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) override;
+    void DestroyFence(Resource::FenceHandle handle) override;
+
     // Command execution
     void BeginRendering(const Desc::BeginRenderingInfo &info) override;
     void EndRendering(const Desc::EndRenderingInfo &info) override;
 
     void BeginRecording(const Desc::BeginRecordingInfo &info) override;
     void EndRecording(const Desc::EndRecordingInfo &info) override;
+
+    void FenceWait(const Desc::FenceWaitInfo &info) override;
 
   private:
     vk::raii::Device m_device = nullptr;
@@ -103,6 +109,7 @@ class VulkanDevice : public Device
     Resource::ResourcePool<Resource::VulkanGraphicsPipeline, Resource::GraphicsPipelineTag> m_graphicsPipelinePool;
     Resource::ResourcePool<Resource::VulkanTexture, Resource::TextureTag> m_texturePool;
     Resource::ResourcePool<Resource::VulkanTextureView, Resource::TextureViewTag> m_textureViewPool;
+    Resource::ResourcePool<Resource::VulkanFence, Resource::FenceTag> m_fencePool;
 };
 
 } // namespace Renderlib::Object
