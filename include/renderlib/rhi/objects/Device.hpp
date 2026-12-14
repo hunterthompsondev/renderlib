@@ -29,7 +29,6 @@ class Device
     Device(Device &) = delete;
     Device &operator=(Device &) = delete;
 
-    // Resource Creation
     virtual Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) = 0;
     virtual void DestroyCommandPool(Resource::CommandPoolHandle handle) = 0;
 
@@ -38,6 +37,7 @@ class Device
 
     virtual Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) = 0;
     virtual void DestroyQueue(Resource::QueueHandle handle) = 0;
+    virtual void QueueSubmit(const Desc::QueueSubmitInfo &info) = 0;
 
     virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) = 0;
     virtual void DestroyShaderModule(Resource::ShaderModuleHandle handle) = 0;
@@ -72,15 +72,13 @@ class Device
 
     virtual Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) = 0;
     virtual void DestroyFence(Resource::FenceHandle handle) = 0;
+    virtual void FenceWait(const Desc::FenceWaitInfo &info) = 0;
 
-    // Command execution
     virtual void BeginRendering(const Desc::BeginRenderingInfo &info) = 0;
     virtual void EndRendering(const Desc::EndRenderingInfo &info) = 0;
 
     virtual void BeginRecording(const Desc::BeginRecordingInfo &info) = 0;
     virtual void EndRecording(const Desc::EndRecordingInfo &info) = 0;
-
-    virtual void FenceWait(const Desc::FenceWaitInfo &info) = 0;
 };
 
 } // namespace Renderlib::Object

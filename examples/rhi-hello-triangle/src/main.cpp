@@ -173,5 +173,9 @@ int main()
 
     FenceHandle fence = device->CreateFence({});
 
+    device->QueueSubmit({.queue = queue, .fence = fence, .commandBuffers = {commandBuffer}});
+
+    device->FenceWait({.fences = {fence}});
+
     return 0;
 }

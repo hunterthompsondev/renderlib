@@ -40,7 +40,6 @@ class VulkanDevice : public Device
     VulkanDevice(VulkanDevice &) = delete;
     VulkanDevice &operator=(VulkanDevice &) = delete;
 
-    // Resource creation
     Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) override;
     void DestroyCommandPool(Resource::CommandPoolHandle handle) override;
 
@@ -49,6 +48,7 @@ class VulkanDevice : public Device
 
     Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) override;
     void DestroyQueue(Resource::QueueHandle handle) override;
+    void QueueSubmit(const Desc::QueueSubmitInfo &info) override;
 
     Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) override;
     void DestroyShaderModule(Resource::ShaderModuleHandle handle) override;
@@ -83,15 +83,13 @@ class VulkanDevice : public Device
 
     Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) override;
     void DestroyFence(Resource::FenceHandle handle) override;
+    void FenceWait(const Desc::FenceWaitInfo &info) override;
 
-    // Command execution
     void BeginRendering(const Desc::BeginRenderingInfo &info) override;
     void EndRendering(const Desc::EndRenderingInfo &info) override;
 
     void BeginRecording(const Desc::BeginRecordingInfo &info) override;
     void EndRecording(const Desc::EndRecordingInfo &info) override;
-
-    void FenceWait(const Desc::FenceWaitInfo &info) override;
 
   private:
     vk::raii::Device m_device = nullptr;
