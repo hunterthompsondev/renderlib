@@ -16,7 +16,7 @@ Resource::ShaderModuleHandle VulkanDevice::CreateShaderModule(const Desc::Shader
     return m_shaderModulePool.Create({.module = std::move(module)});
 }
 
-void VulkanDevice::DestoryShaderModule(Resource::ShaderModuleHandle handle)
+void VulkanDevice::DestroyShaderModule(Resource::ShaderModuleHandle handle)
 {
     m_shaderModulePool.Destroy(handle);
 }

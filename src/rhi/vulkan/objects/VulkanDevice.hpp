@@ -42,13 +42,16 @@ class VulkanDevice : public Device
 
     // Resource creation
     Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) override;
+    void DestroyCommandPool(Resource::CommandPoolHandle handle) override;
 
     Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) override;
+    void DestroyCommandBuffer(Resource::CommandBufferHandle handle) override;
 
     Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) override;
+    void DestroyQueue(Resource::QueueHandle handle) override;
 
     Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) override;
-    void DestoryShaderModule(Resource::ShaderModuleHandle handle) override;
+    void DestroyShaderModule(Resource::ShaderModuleHandle handle) override;
 
     Resource::BufferHandle CreateBuffer(const Desc::BufferCreateInfo &info) override;
     void DestroyBuffer(Resource::BufferHandle handle) override;
@@ -62,10 +65,10 @@ class VulkanDevice : public Device
     void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) override;
 
     Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) override;
-    void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) override;
+    void DestroyBindGroupLayout(Resource::BindGroupLayoutHandle handle) override;
 
     Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupCreateInfo &info) override;
-    void DestoryBindGroup(Resource::BindGroupHandle handle) override;
+    void DestroyBindGroup(Resource::BindGroupHandle handle) override;
     void WriteBindGroup(const Desc::BindGroupWriteInfo &info) override;
 
     Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutCreateInfo &info) override;

@@ -10,4 +10,9 @@ Resource::QueueHandle VulkanDevice::CreateQueue(const Desc::QueueCreateInfo &inf
     return m_queuePool.Create({.queue = std::move(queue)});
 }
 
+void VulkanDevice::DestroyQueue(Resource::QueueHandle handle)
+{
+    m_queuePool.Destroy(handle);
+}
+
 } // namespace Renderlib::Object

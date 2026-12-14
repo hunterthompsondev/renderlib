@@ -25,7 +25,7 @@ Resource::BindGroupLayoutHandle VulkanDevice::CreateBindGroupLayout(const Desc::
     return m_descriptorSetLayoutPool.Create({.layout = std::move(layout), .bindings = bindings});
 }
 
-void VulkanDevice::DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle)
+void VulkanDevice::DestroyBindGroupLayout(Resource::BindGroupLayoutHandle handle)
 {
     m_descriptorSetLayoutPool.Destroy(handle);
 };

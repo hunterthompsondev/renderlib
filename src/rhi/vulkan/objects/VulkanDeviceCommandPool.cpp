@@ -17,4 +17,9 @@ Resource::CommandPoolHandle VulkanDevice::CreateCommandPool(const Desc::CommandP
 
     return m_commandPoolPool.Create({.pool = std::move(pool)});
 }
+void VulkanDevice::DestroyCommandPool(Resource::CommandPoolHandle handle)
+{
+    m_commandPoolPool.Destroy(handle);
+}
+
 } // namespace Renderlib::Object

@@ -16,7 +16,7 @@ Resource::BindGroupHandle VulkanDevice::CreateBindGroup(const Desc::BindGroupCre
     return m_descriptorSetPool.Create({.set = std::move(sets[0]), .layout = layout, .pool = pool});
 }
 
-void VulkanDevice::DestoryBindGroup(Resource::BindGroupHandle handle)
+void VulkanDevice::DestroyBindGroup(Resource::BindGroupHandle handle)
 {
     m_descriptorSetPool.Destroy(handle);
 }

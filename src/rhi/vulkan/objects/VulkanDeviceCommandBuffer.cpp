@@ -15,4 +15,9 @@ Resource::CommandBufferHandle VulkanDevice::CreateCommandBuffer(const Desc::Comm
     return m_commandBufferPool.Create({.buffer = std::move(commandBuffers[0])});
 }
 
+void VulkanDevice::DestroyCommandBuffer(Resource::CommandBufferHandle handle)
+{
+    m_commandBufferPool.Destroy(handle);
+}
+
 } // namespace Renderlib::Object

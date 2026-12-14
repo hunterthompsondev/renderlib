@@ -31,13 +31,16 @@ class Device
 
     // Resource Creation
     virtual Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) = 0;
+    virtual void DestroyCommandPool(Resource::CommandPoolHandle handle) = 0;
 
     virtual Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) = 0;
+    virtual void DestroyCommandBuffer(Resource::CommandBufferHandle handle) = 0;
 
     virtual Resource::QueueHandle CreateQueue(const Desc::QueueCreateInfo &info) = 0;
+    virtual void DestroyQueue(Resource::QueueHandle handle) = 0;
 
     virtual Resource::ShaderModuleHandle CreateShaderModule(const Desc::ShaderModuleCreateInfo &info) = 0;
-    virtual void DestoryShaderModule(Resource::ShaderModuleHandle handle) = 0;
+    virtual void DestroyShaderModule(Resource::ShaderModuleHandle handle) = 0;
 
     virtual Resource::BufferHandle CreateBuffer(const Desc::BufferCreateInfo &info) = 0;
     virtual void DestroyBuffer(Resource::BufferHandle handle) = 0;
@@ -51,10 +54,10 @@ class Device
     virtual void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
 
     virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) = 0;
-    virtual void DestoryBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
+    virtual void DestroyBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
 
     virtual Resource::BindGroupHandle CreateBindGroup(const Desc::BindGroupCreateInfo &info) = 0;
-    virtual void DestoryBindGroup(Resource::BindGroupHandle handle) = 0;
+    virtual void DestroyBindGroup(Resource::BindGroupHandle handle) = 0;
     virtual void WriteBindGroup(const Desc::BindGroupWriteInfo &info) = 0;
 
     virtual Resource::PipelineLayoutHandle CreatePipelineLayout(const Desc::PipelineLayoutCreateInfo &info) = 0;
