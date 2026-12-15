@@ -18,7 +18,7 @@ struct BufferBindWriteInfo
 struct BindWriteInfo
 {
     uint32_t binding;
-    uint32_t countIndex = 0;
+    uint32_t countIndex;
     Type::BindType type;
 
     union {

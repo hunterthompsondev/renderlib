@@ -16,7 +16,7 @@ struct PipelineShaderStageCreateInfo
 {
     Resource::ShaderModuleHandle module;
     Type::ShaderStageFlags stage;
-    std::string_view entrypoint = "main";
+    std::string_view entrypoint;
 };
 
 struct PipelineVertexAttribute
@@ -35,29 +35,29 @@ struct PipelineInputAssemblerCreateInfo
 
 struct PipelineRasterizerCreateInfo
 {
-    bool depthClamp = false;
-    bool depthBias = false;
-    bool discard = false;
-    float lineWidth = 1.0f;
-    Type::PolygonMode polygonMode = Type::PolygonMode::Fill;
-    Type::CullModeFlags cullModeFlags = Type::CullModeFlags::None;
-    Type::FrontFace frontFace = Type::FrontFace::CounterClockwise;
+    bool depthClamp;
+    bool depthBias;
+    bool discard;
+    float lineWidth;
+    Type::PolygonMode polygonMode;
+    Type::CullModeFlags cullModeFlags;
+    Type::FrontFace frontFace;
 };
 
 struct PipelineDepthAttachmentCreateInfo
 {
-    bool test = true;
-    bool write = true;
-    bool boundsTest = false;
-    bool stencilTest = false;
-    Type::CompareOp compareOp = Type::CompareOp::Less;
-    Type::Format format = Type::Format::D32Float;
+    bool test;
+    bool write;
+    bool boundsTest;
+    bool stencilTest;
+    Type::CompareOp compareOp;
+    Type::Format format;
 };
 
 struct PipelineColorAttachmentsCreateInfo
 {
-    Type::BlendMode blendMode = Type::BlendMode::Opaque;
-    std::vector<Type::Format> formats = {Type::Format::RGBA8Unorm};
+    Type::BlendMode blendMode;
+    std::vector<Type::Format> formats;
 };
 
 struct PipelinePushConstantRange

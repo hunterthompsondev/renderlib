@@ -14,17 +14,17 @@ namespace Renderlib::Desc
 struct BeginRenderingColorAttachmentInfo
 {
     Resource::TextureViewHandle view;
-    Type::AttachmentLoadOp loadOp = Type::AttachmentLoadOp::Clear;
-    Type::AttachmentStoreOp storeOp = Type::AttachmentStoreOp::Store;
-    std::array<float, 4> clear = {0.0f, 0.0f, 0.0f, 1.0f};
+    Type::AttachmentLoadOp loadOp;
+    Type::AttachmentStoreOp storeOp;
+    std::array<float, 4> clear;
 };
 
 struct BeginRenderingDepthAttachmentInfo
 {
     Resource::TextureViewHandle view;
-    Type::AttachmentLoadOp loadOp = Type::AttachmentLoadOp::Clear;
-    Type::AttachmentStoreOp storeOp = Type::AttachmentStoreOp::DontCare;
-    float clear = 1.0f;
+    Type::AttachmentLoadOp loadOp;
+    Type::AttachmentStoreOp storeOp;
+    float clear;
 };
 
 struct BeginRenderingInfo
@@ -33,8 +33,8 @@ struct BeginRenderingInfo
 
     uint32_t width;
     uint32_t height;
-    uint32_t xOffset = 0;
-    uint32_t yOffset = 0;
+    uint32_t xOffset;
+    uint32_t yOffset;
     std::vector<BeginRenderingColorAttachmentInfo> colorAttachments;
     BeginRenderingDepthAttachmentInfo depthAttachment;
 };

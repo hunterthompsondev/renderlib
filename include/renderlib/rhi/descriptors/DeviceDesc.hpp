@@ -19,7 +19,7 @@ struct DeviceCreateInfo
 {
     Resource::AdapterHandle adapter;
     std::vector<DeviceQueueCreateInfo> queues;
-    bool debugMode = false;
+    bool debugMode;
 };
 
 } // namespace Renderlib::Desc

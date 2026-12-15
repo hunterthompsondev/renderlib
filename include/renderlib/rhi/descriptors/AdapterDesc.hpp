@@ -15,9 +15,9 @@ struct AdapterQueryInfo
     Resource::AdapterHandle handle;
     std::string name;
     Type::AdapterType type = Type::AdapterType::Other;
-    uint32_t vendorId = 0; // raw PCI id
-    uint32_t deviceId = 0;
-    uint64_t dedicatedVideoMemory = 0; // bytes
+    uint32_t vendorId; // raw PCI id
+    uint32_t deviceId;
+    uint64_t dedicatedVideoMemory; // bytes
 };
 
 } // namespace Renderlib::Desc

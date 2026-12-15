@@ -13,32 +13,32 @@ namespace Renderlib::Desc
 
 struct TextureCreateInfo
 {
-    Type::TextureType type = Type::TextureType::Texture2D;
-    Type::TextureUsageFlags usageFlags = Type::TextureUsageFlags::Sampled | Type::TextureUsageFlags::TransferDst;
-    Type::Format format = Type::Format::BGRA8Unorm;
-    Type::MemoryPropertyFlags memoryPropertyFlags = Type::MemoryPropertyFlags::DeviceLocal;
+    Type::TextureType type;
+    Type::TextureUsageFlags usageFlags;
+    Type::Format format;
+    Type::MemoryPropertyFlags memoryPropertyFlags;
 
     uint32_t width;
     uint32_t height;
-    uint32_t depth = 1;
+    uint32_t depth;
 
-    uint32_t mipLevels = 1;
-    uint32_t arrayLayers = 1;
+    uint32_t mipLevels;
+    uint32_t arrayLayers;
 
-    bool cubeCompatible = false;
+    bool cubeCompatible;
 };
 
 struct TextureViewCreateInfo
 {
     Resource::TextureHandle sourceTexture;
-    Type::TextureViewType type = Type::TextureViewType::Texture2D;
-    Type::TextureAspectFlags aspectFlags = Type::TextureAspectFlags::Color;
-    Type::Format format = Type::Format::BGRA8Unorm;
+    Type::TextureViewType type;
+    Type::TextureAspectFlags aspectFlags;
+    Type::Format format;
 
-    uint32_t baseMipLevel = 0;
-    uint32_t mipLevels = 1;
-    uint32_t baseArrayLayer = 0;
-    uint32_t arrayLayers = 1;
+    uint32_t baseMipLevel;
+    uint32_t mipLevels;
+    uint32_t baseArrayLayer;
+    uint32_t arrayLayers;
 };
 
 struct TextureLayoutTransitionInfo
@@ -52,10 +52,10 @@ struct TextureLayoutTransitionInfo
     Type::PipelineStageFlags srcStage;
     Type::PipelineStageFlags dstStage;
     Type::TextureAspectFlags ascpectFlags;
-    uint32_t baseMipLevel = 0;
-    uint32_t mipLevels = 1;
-    uint32_t baseArrayLayer = 0;
-    uint32_t arrayLayers = 1;
+    uint32_t baseMipLevel;
+    uint32_t mipLevels;
+    uint32_t baseArrayLayer;
+    uint32_t arrayLayers;
 };
 
 struct TextureCopyToBufferInfo
@@ -69,15 +69,15 @@ struct TextureCopyToBufferInfo
     Type::TextureAspectFlags aspectFlags;
 
     std::vector<uint32_t> extent;
-    std::vector<int32_t> offset = {0, 0, 0};
+    std::vector<int32_t> offset;
 
-    uint32_t bufferOffset = 0;
-    uint32_t rowLength = 0;
-    uint32_t imageHeight = 0;
+    uint32_t bufferOffset;
+    uint32_t rowLength;
+    uint32_t imageHeight;
 
-    uint32_t mipLevel = 0;
-    uint32_t baseArrayLayer = 0;
-    uint32_t arrayLayers = 1;
+    uint32_t mipLevel;
+    uint32_t baseArrayLayer;
+    uint32_t arrayLayers;
 };
 
 } // namespace Renderlib::Desc

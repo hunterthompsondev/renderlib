@@ -7,8 +7,8 @@ namespace Renderlib::Desc
 
 struct InstanceCreateInfo
 {
-    Type::Backend backend = Type::Backend::Vulkan;
-    bool debugMode = false;
+    Type::Backend backend;
+    bool debugMode;
 };
 
 } // namespace Renderlib::Desc

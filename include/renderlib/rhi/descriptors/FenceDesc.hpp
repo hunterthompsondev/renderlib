@@ -11,14 +11,14 @@ namespace Renderlib::Desc
 
 struct FenceCreateInfo
 {
-    bool startSignaled = false;
+    bool startSignaled;
 };
 
 struct FenceWaitInfo
 {
     std::vector<Resource::FenceHandle> fences;
-    bool waitForAll = true;
-    uint64_t timeout = UINT64_MAX;
+    bool waitForAll;
+    uint64_t timeout;
 };
 
 } // namespace Renderlib::Desc

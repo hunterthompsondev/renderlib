@@ -16,7 +16,7 @@ struct BindLayoutCreateInfo
     uint32_t binding;
     Type::BindType type;
     Type::ShaderStageFlags shaderStageFlags;
-    uint32_t count = 1;
+    uint32_t count;
 };
 
 struct BindGroupLayoutCreateInfo
