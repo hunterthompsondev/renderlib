@@ -3,6 +3,7 @@
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 #include <renderlib/rhi/types/MemoryTypes.hpp>
 #include <renderlib/rhi/types/MiscTypes.hpp>
+#include <renderlib/rhi/types/PipelineTypes.hpp>
 #include <renderlib/rhi/types/TextureTypes.hpp>
 
 namespace Renderlib::Desc
@@ -32,6 +33,23 @@ struct TextureViewCreateInfo
     Type::TextureAspectFlags aspectFlags = Type::TextureAspectFlags::Color;
     Type::Format format = Type::Format::BGRA8Unorm;
 
+    uint32_t baseMipLevel = 0;
+    uint32_t mipLevels = 1;
+    uint32_t baseArrayLayer = 0;
+    uint32_t arrayLayers = 1;
+};
+
+struct TextureLayoutTransitionInfo
+{
+    Resource::CommandBufferHandle commandBuffer;
+    Resource::TextureHandle texture;
+    Type::TextureLayout oldLayout;
+    Type::TextureLayout newLayout;
+    Type::TextureAccessFlags srcAccessFlags;
+    Type::TextureAccessFlags dstAccessFlags;
+    Type::PipelineStageFlags srcStage;
+    Type::PipelineStageFlags dstStage;
+    Type::TextureAspectFlags ascpectFlags;
     uint32_t baseMipLevel = 0;
     uint32_t mipLevels = 1;
     uint32_t baseArrayLayer = 0;

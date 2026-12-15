@@ -404,4 +404,25 @@ constexpr Type::AttachmentLoadOp FromVk(vk::AttachmentLoadOp t)
     return Type::AttachmentLoadOp::DontCare;
 }
 
+constexpr vk::ImageLayout ToVk(Type::TextureLayout t)
+{
+    switch (t)
+    {
+    case Type::TextureLayout::ColorAttachmentOptimal:
+        return vk::ImageLayout::eColorAttachmentOptimal;
+    case Type::TextureLayout::DepthAttachmentOptimal:
+        return vk::ImageLayout::eDepthAttachmentOptimal;
+    case Type::TextureLayout::TransferDstOptimal:
+        return vk::ImageLayout::eTransferDstOptimal;
+    case Type::TextureLayout::TransferSrcOptimal:
+        return vk::ImageLayout::eTransferSrcOptimal;
+    case Type::TextureLayout::PresentSrcKHR:
+        return vk::ImageLayout::ePresentSrcKHR;
+    case Type::TextureLayout::Undefined:
+        return vk::ImageLayout::eUndefined;
+    }
+
+    return vk::ImageLayout::eUndefined;
+}
+
 } // namespace Renderlib

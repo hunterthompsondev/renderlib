@@ -45,4 +45,28 @@ enum class TextureAspectFlags : uint8_t
 };
 RENDERLIB_ENABLE_BITMASK(TextureAspectFlags);
 
+enum class TextureLayout : uint8_t
+{
+    Undefined,
+    ColorAttachmentOptimal,
+    DepthAttachmentOptimal,
+    TransferSrcOptimal,
+    TransferDstOptimal,
+    PresentSrcKHR,
+};
+
+enum class TextureAccessFlags : uint8_t
+{
+    None = 0,
+    ColorAttachmentWrite = 1 << 0,
+    DepthStencilAttachmentWrite = 1 << 1,
+    ColorAttachmentRead = 1 << 2,
+    DepthStencilAttachmentRead = 1 << 3,
+    TransferRead = 1 << 4,
+    TransferWrite = 1 << 5,
+    ShaderRead = 1 << 6,
+    ShaderWrite = 1 << 7,
+};
+RENDERLIB_ENABLE_BITMASK(TextureAccessFlags);
+
 } // namespace Renderlib::Type

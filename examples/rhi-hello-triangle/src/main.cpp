@@ -6,6 +6,7 @@
 
 #include "renderlib/rhi/types/MemoryTypes.hpp"
 #include "renderlib/rhi/types/PipelineTypes.hpp"
+#include "renderlib/rhi/types/TextureTypes.hpp"
 #include "utils.hpp"
 
 using namespace Renderlib::Type;
@@ -152,6 +153,26 @@ int main()
         {.sourceTexture = depthTexture, .aspectFlags = TextureAspectFlags::Depth, .format = Format::D32Float});
 
     device->BeginRecording({.commandBuffer = commandBuffer});
+
+    device->TextureLayoutTransition({.commandBuffer = commandBuffer,
+                                     .texture = texture,
+                                     .oldLayout = TextureLayout::Undefined,
+                                     .newLayout = TextureLayout::ColorAttachmentOptimal,
+                                     .srcAccessFlags = TextureAccessFlags::None,
+                                     .dstAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
+                                     .srcStage = PipelineStageFlags::TopOfPipe,
+                                     .dstStage = PipelineStageFlags::ColorAttachmentOutput,
+                                     .ascpectFlags = TextureAspectFlags::Color});
+    device->TextureLayoutTransition({.commandBuffer = commandBuffer,
+                                     .texture = depthTexture,
+                                     .oldLayout = TextureLayout::Undefined,
+                                     .newLayout = TextureLayout::DepthAttachmentOptimal,
+                                     .srcAccessFlags = TextureAccessFlags::None,
+                                     .dstAccessFlags = TextureAccessFlags::DepthStencilAttachmentWrite,
+                                     .srcStage = PipelineStageFlags::TopOfPipe,
+                                     .dstStage = PipelineStageFlags::EarlyFragmentTests,
+                                     .ascpectFlags = TextureAspectFlags::Depth});
+
     device->BeginRendering({
         .commandBuffer = commandBuffer,
         .width = 1024,

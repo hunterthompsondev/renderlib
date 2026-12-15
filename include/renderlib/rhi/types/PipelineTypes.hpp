@@ -52,4 +52,18 @@ enum class BlendMode : uint8_t
     Additive,
 };
 
+enum class PipelineStageFlags : uint8_t
+{
+    None = 0,
+    TopOfPipe = 1 << 0,
+    ColorAttachmentOutput = 1 << 1,
+    BottomOfPipe = 1 << 2,
+    EarlyFragmentTests = 1 << 3,
+    LateFragmentTests = 1 << 4,
+    FragmentShader = 1 << 5,
+    VertexShader = 1 << 6,
+    Transfer = 1 << 7,
+};
+RENDERLIB_ENABLE_BITMASK(PipelineStageFlags);
+
 } // namespace Renderlib::Type

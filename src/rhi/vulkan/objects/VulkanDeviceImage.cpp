@@ -1,4 +1,5 @@
 #include "VulkanDevice.hpp"
+#include "vulkan/vulkan.hpp"
 
 namespace Renderlib::Object
 {
@@ -77,6 +78,30 @@ Resource::TextureViewHandle VulkanDevice::CreateTextureView(const Desc::TextureV
 void VulkanDevice::DestroyTextureView(Resource::TextureViewHandle handle)
 {
     m_textureViewPool.Destroy(handle);
+}
+
+void VulkanDevice::TextureLayoutTransition(const Desc::TextureLayoutTransitionInfo &info)
+{
+    vk::ImageLayout oldLayout = ToVk(info.oldLayout);
+    vk::ImageLayout newLayout = ToVk(info.newLayout);
+    vk::AccessFlags srcAccess = ToVk(info.srcAccessFlags);
+    vk::AccessFlags dstAccess = ToVk(info.dstAccessFlags);
+    vk::PipelineStageFlags srcStage = ToVk(info.srcStage);
+    vk::PipelineStageFlags dstStage = ToVk(info.dstStage);
+    vk::ImageAspectFlags imageAspect = ToVk(info.ascpectFlags);
+
+    vk::Image image = m_texturePool.Get(info.texture)->image;
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+
+    vk::ImageMemoryBarrier barrier{};
+    barrier.setImage(image)
+        .setSubresourceRange({imageAspect, info.baseMipLevel, info.mipLevels, info.baseArrayLayer, info.arrayLayers})
+        .setOldLayout(oldLayout)
+        .setNewLayout(newLayout)
+        .setSrcAccessMask(srcAccess)
+        .setDstAccessMask(dstAccess);
+
+    commandBuffer.pipelineBarrier(srcStage, dstStage, {}, {}, {}, barrier);
 }
 
 } // namespace Renderlib::Object

@@ -80,6 +80,7 @@ class VulkanDevice : public Device
     void DestroyTexture(Resource::TextureHandle handle) override;
     Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) override;
     void DestroyTextureView(Resource::TextureViewHandle handle) override;
+    void TextureLayoutTransition(const Desc::TextureLayoutTransitionInfo &info) override;
 
     Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) override;
     void DestroyFence(Resource::FenceHandle handle) override;

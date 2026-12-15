@@ -1,8 +1,6 @@
 #pragma once
 
-#include "renderlib/rhi/types/MemoryTypes.hpp"
 #include "renderlib/rhi/types/PipelineTypes.hpp"
-#include "vulkan/vulkan.hpp"
 #include <array>
 
 #include <vulkan/vulkan_raii.hpp>
@@ -181,4 +179,62 @@ inline vk::ImageAspectFlags ToVk(Type::TextureAspectFlags f)
     return ToVk(f, TextureAspectFlagsTable);
 }
 
+constexpr std::array TextureAccessFlagsTable = {
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eNone, Type::TextureAccessFlags::None},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eColorAttachmentWrite,
+                                                           Type::TextureAccessFlags::ColorAttachmentWrite},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eColorAttachmentRead,
+                                                           Type::TextureAccessFlags::ColorAttachmentRead},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eDepthStencilAttachmentWrite,
+                                                           Type::TextureAccessFlags::DepthStencilAttachmentWrite},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eDepthStencilAttachmentRead,
+                                                           Type::TextureAccessFlags::DepthStencilAttachmentRead},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eTransferWrite,
+                                                           Type::TextureAccessFlags::TransferWrite},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eTransferRead,
+                                                           Type::TextureAccessFlags::TransferRead},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eShaderWrite,
+                                                           Type::TextureAccessFlags::ShaderWrite},
+    FlagPair<vk::AccessFlagBits, Type::TextureAccessFlags>{vk::AccessFlagBits::eShaderRead,
+                                                           Type::TextureAccessFlags::ShaderRead},
+};
+
+inline Type::TextureAccessFlags FromVk(vk::AccessFlags f)
+{
+    return FromVk(f, TextureAccessFlagsTable);
+}
+inline vk::AccessFlags ToVk(Type::TextureAccessFlags f)
+{
+    return ToVk(f, TextureAccessFlagsTable);
+}
+
+constexpr std::array PipelineStageFlagsTable = {
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eNone,
+                                                                  Type::PipelineStageFlags::None},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eTopOfPipe,
+                                                                  Type::PipelineStageFlags::TopOfPipe},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eColorAttachmentOutput,
+                                                                  Type::PipelineStageFlags::ColorAttachmentOutput},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eBottomOfPipe,
+                                                                  Type::PipelineStageFlags::BottomOfPipe},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eEarlyFragmentTests,
+                                                                  Type::PipelineStageFlags::EarlyFragmentTests},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eLateFragmentTests,
+                                                                  Type::PipelineStageFlags::LateFragmentTests},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eFragmentShader,
+                                                                  Type::PipelineStageFlags::FragmentShader},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eVertexShader,
+                                                                  Type::PipelineStageFlags::VertexShader},
+    FlagPair<vk::PipelineStageFlagBits, Type::PipelineStageFlags>{vk::PipelineStageFlagBits::eTransfer,
+                                                                  Type::PipelineStageFlags::Transfer},
+};
+
+inline Type::PipelineStageFlags FromVk(vk::PipelineStageFlags f)
+{
+    return FromVk(f, PipelineStageFlagsTable);
+}
+inline vk::PipelineStageFlags ToVk(Type::PipelineStageFlags f)
+{
+    return ToVk(f, PipelineStageFlagsTable);
+}
 } // namespace Renderlib

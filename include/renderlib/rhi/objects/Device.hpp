@@ -69,6 +69,7 @@ class Device
     virtual void DestroyTexture(Resource::TextureHandle handle) = 0;
     virtual Resource::TextureViewHandle CreateTextureView(const Desc::TextureViewCreateInfo &info) = 0;
     virtual void DestroyTextureView(Resource::TextureViewHandle handle) = 0;
+    virtual void TextureLayoutTransition(const Desc::TextureLayoutTransitionInfo &info) = 0;
 
     virtual Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) = 0;
     virtual void DestroyFence(Resource::FenceHandle handle) = 0;
