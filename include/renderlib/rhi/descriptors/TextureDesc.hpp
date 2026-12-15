@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 #include <renderlib/rhi/types/MemoryTypes.hpp>
 #include <renderlib/rhi/types/MiscTypes.hpp>
@@ -52,6 +54,28 @@ struct TextureLayoutTransitionInfo
     Type::TextureAspectFlags ascpectFlags;
     uint32_t baseMipLevel = 0;
     uint32_t mipLevels = 1;
+    uint32_t baseArrayLayer = 0;
+    uint32_t arrayLayers = 1;
+};
+
+struct TextureCopyToBufferInfo
+{
+    Resource::CommandBufferHandle commandBuffer;
+    Resource::TextureHandle texture;
+    Resource::BufferHandle buffer;
+
+    Type::TextureLayout textureLayout;
+
+    Type::TextureAspectFlags aspectFlags;
+
+    std::vector<uint32_t> extent;
+    std::vector<int32_t> offset = {0, 0, 0};
+
+    uint32_t bufferOffset = 0;
+    uint32_t rowLength = 0;
+    uint32_t imageHeight = 0;
+
+    uint32_t mipLevel = 0;
     uint32_t baseArrayLayer = 0;
     uint32_t arrayLayers = 1;
 };

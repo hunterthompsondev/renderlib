@@ -48,6 +48,9 @@ int main()
     BufferHandle indexBuffer = device->CreateBuffer({.memoryPropertyFlags = MemoryPropertyFlags::DeviceLocal,
                                                      .bufferUsageFlags = BufferUsageFlags::Index,
                                                      .size = 1024});
+    BufferHandle textureBuffer = device->CreateBuffer({.memoryPropertyFlags = MemoryPropertyFlags::DeviceLocal,
+                                                       .bufferUsageFlags = BufferUsageFlags::TransferDst,
+                                                       .size = 1024 * 1024 * 4});
 
     BindGroupLayoutHandle bindGroupLayout = device->CreateBindGroupLayout({
         .bindings =
@@ -144,7 +147,9 @@ int main()
     });
 
     TextureHandle texture =
-        device->CreateTexture({.usageFlags = TextureUsageFlags::ColorAttachment, .width = 1024, .height = 1024});
+        device->CreateTexture({.usageFlags = TextureUsageFlags::ColorAttachment | TextureUsageFlags::TransferSrc,
+                               .width = 1024,
+                               .height = 1024});
     TextureViewHandle textureView = device->CreateTextureView({.sourceTexture = texture});
 
     TextureHandle depthTexture = device->CreateTexture(
@@ -190,6 +195,24 @@ int main()
     });
 
     device->EndRendering({.commandBuffer = commandBuffer});
+
+    device->TextureLayoutTransition({.commandBuffer = commandBuffer,
+                                     .texture = texture,
+                                     .oldLayout = TextureLayout::ColorAttachmentOptimal,
+                                     .newLayout = TextureLayout::TransferSrcOptimal,
+                                     .srcAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
+                                     .dstAccessFlags = TextureAccessFlags::TransferRead,
+                                     .srcStage = PipelineStageFlags::ColorAttachmentOutput,
+                                     .dstStage = PipelineStageFlags::Transfer,
+                                     .ascpectFlags = TextureAspectFlags::Color});
+
+    device->TextureCopyToBuffer({.commandBuffer = commandBuffer,
+                                 .texture = texture,
+                                 .buffer = textureBuffer,
+                                 .textureLayout = TextureLayout::TransferSrcOptimal,
+                                 .aspectFlags = TextureAspectFlags::Color,
+                                 .extent = {1024, 1024, 1}});
+
     device->EndRecording({.commandBuffer = commandBuffer});
 
     FenceHandle fence = device->CreateFence({});

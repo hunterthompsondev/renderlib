@@ -104,4 +104,24 @@ void VulkanDevice::TextureLayoutTransition(const Desc::TextureLayoutTransitionIn
     commandBuffer.pipelineBarrier(srcStage, dstStage, {}, {}, {}, barrier);
 }
 
+void VulkanDevice::TextureCopyToBuffer(const Desc::TextureCopyToBufferInfo &info)
+{
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+    vk::Image image = m_texturePool.Get(info.texture)->image;
+    vk::Buffer buffer = m_bufferPool.Get(info.buffer)->buffer;
+
+    vk::ImageAspectFlags aspectFlags = ToVk(info.aspectFlags);
+    vk::ImageLayout srcImageLayout = ToVk(info.textureLayout);
+
+    vk::BufferImageCopy copy{};
+    copy.setBufferOffset(info.bufferOffset)
+        .setBufferRowLength(info.rowLength)
+        .setBufferImageHeight(info.imageHeight)
+        .setImageSubresource({aspectFlags, info.mipLevel, info.baseArrayLayer, info.arrayLayers})
+        .setImageOffset({info.offset[0], info.offset[1], info.offset[2]})
+        .setImageExtent({info.extent[0], info.extent[1], info.extent[2]});
+
+    commandBuffer.copyImageToBuffer(image, srcImageLayout, buffer, {copy});
+}
+
 } // namespace Renderlib::Object
