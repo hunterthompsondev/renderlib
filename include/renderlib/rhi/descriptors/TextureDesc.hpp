@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <vector>
 
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
@@ -18,9 +19,7 @@ struct TextureCreateInfo
     Type::Format format;
     Type::MemoryPropertyFlags memoryPropertyFlags;
 
-    uint32_t width;
-    uint32_t height;
-    uint32_t depth;
+    std::array<uint32_t, 3> extent3D;
 
     uint32_t mipLevels;
     uint32_t arrayLayers;
@@ -68,8 +67,8 @@ struct TextureCopyToBufferInfo
 
     Type::TextureAspectFlags aspectFlags;
 
-    std::vector<uint32_t> extent;
-    std::vector<int32_t> offset;
+    std::array<uint32_t, 3> extent3D;
+    std::array<int32_t, 3> offset3D;
 
     uint32_t bufferOffset;
     uint32_t rowLength;

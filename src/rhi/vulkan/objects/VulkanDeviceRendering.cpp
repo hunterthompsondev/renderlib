@@ -41,7 +41,7 @@ void VulkanDevice::BeginRendering(const Desc::BeginRenderingInfo &info)
         });
 
     vk::RenderingInfo renderingInfo{};
-    renderingInfo.setRenderArea(vk::Rect2D{{0, 0}, {info.width, info.height}})
+    renderingInfo.setRenderArea(vk::Rect2D{{info.offset[0], info.offset[1]}, {info.extent[0], info.extent[1]}})
         .setLayerCount(1)
         .setColorAttachments(colorAttachments)
         .setPDepthAttachment(&depthAttachment);

@@ -30,11 +30,8 @@ struct BeginRenderingDepthAttachmentInfo
 struct BeginRenderingInfo
 {
     Resource::CommandBufferHandle commandBuffer;
-
-    uint32_t width;
-    uint32_t height;
-    uint32_t xOffset;
-    uint32_t yOffset;
+    std::array<uint32_t, 2> extent;
+    std::array<int32_t, 2> offset;
     std::vector<BeginRenderingColorAttachmentInfo> colorAttachments;
     BeginRenderingDepthAttachmentInfo depthAttachment;
 };

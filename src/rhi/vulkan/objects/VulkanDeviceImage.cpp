@@ -20,7 +20,7 @@ Resource::TextureHandle VulkanDevice::CreateTexture(const Desc::TextureCreateInf
     imageCreateInfo.setFlags(imageCreateFlags)
         .setImageType(type)
         .setFormat(format)
-        .setExtent(vk::Extent3D{info.width, info.height, info.depth})
+        .setExtent(vk::Extent3D{info.extent3D[0], info.extent3D[1], info.extent3D[2]})
         .setMipLevels(info.mipLevels)
         .setArrayLayers(info.arrayLayers)
         .setSamples(vk::SampleCountFlagBits::e1)
@@ -118,8 +118,8 @@ void VulkanDevice::TextureCopyToBuffer(const Desc::TextureCopyToBufferInfo &info
         .setBufferRowLength(info.rowLength)
         .setBufferImageHeight(info.imageHeight)
         .setImageSubresource({aspectFlags, info.mipLevel, info.baseArrayLayer, info.arrayLayers})
-        .setImageOffset({info.offset[0], info.offset[1], info.offset[2]})
-        .setImageExtent({info.extent[0], info.extent[1], info.extent[2]});
+        .setImageOffset({info.offset3D[0], info.offset3D[1], info.offset3D[2]})
+        .setImageExtent({info.extent3D[0], info.extent3D[1], info.extent3D[2]});
 
     commandBuffer.copyImageToBuffer(image, srcImageLayout, buffer, {copy});
 }

@@ -2,6 +2,8 @@
 
 #include <cstdint>
 
+#include <array>
+
 #include <renderlib/rhi/resources/ResourceDefs.hpp>
 
 namespace Renderlib::Desc
@@ -10,10 +12,8 @@ namespace Renderlib::Desc
 struct SetViewportInfo
 {
     Resource::CommandBufferHandle commandBuffer;
-    float extentX;
-    float extentY;
-    float offsetX;
-    float offsetY;
+    std::array<float, 2> extent;
+    std::array<float, 2> offset;
     float minDepth;
     float maxDepth;
 };
@@ -21,10 +21,8 @@ struct SetViewportInfo
 struct SetScissorInfo
 {
     Resource::CommandBufferHandle commandBuffer;
-    uint32_t extentX;
-    uint32_t extentY;
-    int32_t offsetX;
-    int32_t offsetY;
+    std::array<uint32_t, 2> extent;
+    std::array<int32_t, 2> offset;
 };
 
 } // namespace Renderlib::Desc
