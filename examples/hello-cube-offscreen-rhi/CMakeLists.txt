@@ -1,4 +1,4 @@
-project(rhi-hello-triangle)
+project(hello-cube-offscreen-rhi)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
@@ -10,5 +10,4 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 add_subdirectory(resources)
-# add_dependencies(example example_resources)
 add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}-resources)

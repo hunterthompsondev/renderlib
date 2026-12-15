@@ -23,4 +23,4 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 # Examples
 add_subdirectory(examples/system-query)
-add_subdirectory(examples/rhi-hello-triangle)
+add_subdirectory(examples/hello-cube-offscreen-rhi)

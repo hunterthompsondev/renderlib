@@ -1,4 +1,4 @@
-include(RenderlibShaders)    # the function from cmake/RenderlibShaders.cmake
+include(RenderlibShaders)
 
 set(SHADER_OUT ${CMAKE_CURRENT_BINARY_DIR}/shaders)
 file(GLOB SHADER_SOURCES CONFIGURE_DEPENDS shaders/*.slang)
