@@ -100,6 +100,9 @@ class VulkanDevice : public Device
     void SetViewport(const Desc::SetViewportInfo &info) override;
     void SetScissor(const Desc::SetScissorInfo &info) override;
 
+    void Draw(const Desc::DrawInfo &info) override;
+    void DrawIndexed(const Desc::DrawIndexedInfo &info) override;
+
   private:
     vk::raii::Device m_device = nullptr;
 

@@ -7,6 +7,7 @@
 #include "CommandBufferDesc.hpp"
 #include "CommandPoolDesc.hpp"
 #include "DeviceDesc.hpp"
+#include "DrawDesc.hpp"
 #include "DynamicRenderingDesc.hpp"
 #include "FenceDesc.hpp"
 #include "InstanceDesc.hpp"
