@@ -84,4 +84,10 @@ struct GraphicsPipelineCreateInfo
     PipelineColorAttachmentsCreateInfo colorAttachments;
 };
 
+struct BindGraphicsPipelineInfo
+{
+    Resource::CommandBufferHandle commandBuffer;
+    Resource::GraphicsPipelineHandle pipeline;
+};
+
 } // namespace Renderlib::Desc

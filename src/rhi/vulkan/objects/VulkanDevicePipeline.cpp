@@ -206,4 +206,12 @@ void VulkanDevice::DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle hand
     m_graphicsPipelinePool.Destroy(handle);
 }
 
+void VulkanDevice::BindGraphicsPipeline(const Desc::BindGraphicsPipelineInfo &info)
+{
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+    vk::Pipeline pipeline = m_graphicsPipelinePool.Get(info.pipeline)->pipeline;
+
+    commandBuffer.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline);
+}
+
 } // namespace Renderlib::Object

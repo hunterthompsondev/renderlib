@@ -60,4 +60,13 @@ void VulkanDevice::WriteBindGroup(const Desc::BindGroupWriteInfo &info)
     m_device.updateDescriptorSets(writes, {});
 }
 
+void VulkanDevice::BindBindGroupGraphics(const Desc::BindBindGroupGraphicsInfo &info)
+{
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+    vk::DescriptorSet set = m_descriptorSetPool.Get(info.bindGroup)->set;
+    vk::PipelineLayout pipelineLayout = m_pipelineLayoutPool.Get(info.pipelineLayout)->layout;
+
+    commandBuffer.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, pipelineLayout, info.index, set, {});
+}
+
 } // namespace Renderlib::Object

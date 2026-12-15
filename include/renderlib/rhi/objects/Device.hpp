@@ -49,10 +49,13 @@ class Device
     virtual void Unmap(Resource::BufferHandle handle) = 0;
     virtual void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
     virtual void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) = 0;
+    virtual void BindVertexBuffer(const Desc::BindVertexBufferInfo &info) = 0;
+    virtual void BindIndexBuffer(const Desc::BindIndexBufferInfo &info) = 0;
 
     virtual Resource::BindGroupPoolHandle CreateBindGroupPool() = 0;
     virtual void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
     virtual void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) = 0;
+    virtual void BindBindGroupGraphics(const Desc::BindBindGroupGraphicsInfo &info) = 0;
 
     virtual Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) = 0;
     virtual void DestroyBindGroupLayout(Resource::BindGroupLayoutHandle handle) = 0;
@@ -65,6 +68,7 @@ class Device
     virtual void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) = 0;
     virtual Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineCreateInfo &info) = 0;
     virtual void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) = 0;
+    virtual void BindGraphicsPipeline(const Desc::BindGraphicsPipelineInfo &info) = 0;
 
     virtual Resource::TextureHandle CreateTexture(const Desc::TextureCreateInfo &info) = 0;
     virtual void DestroyTexture(Resource::TextureHandle handle) = 0;

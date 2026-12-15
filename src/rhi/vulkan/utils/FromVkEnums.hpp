@@ -425,4 +425,17 @@ constexpr vk::ImageLayout ToVk(Type::TextureLayout t)
     return vk::ImageLayout::eUndefined;
 }
 
+constexpr vk::IndexType ToVk(Type::IndexType t)
+{
+    switch (t)
+    {
+    case Type::IndexType::UInt16:
+        return vk::IndexType::eUint16;
+    case Type::IndexType::UInt32:
+        return vk::IndexType::eUint32;
+    }
+
+    return vk::IndexType::eUint16;
+}
+
 } // namespace Renderlib

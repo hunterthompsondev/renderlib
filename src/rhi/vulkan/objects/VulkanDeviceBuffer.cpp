@@ -73,4 +73,21 @@ void VulkanDevice::Invalidate(Resource::BufferHandle handle, uint64_t offset, ui
     m_device.invalidateMappedMemoryRanges(range);
 }
 
+void VulkanDevice::BindVertexBuffer(const Desc::BindVertexBufferInfo &info)
+{
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+    vk::Buffer buffer = m_bufferPool.Get(info.buffer)->buffer;
+
+    commandBuffer.bindVertexBuffers(info.binding, buffer, info.offset);
+}
+
+void VulkanDevice::BindIndexBuffer(const Desc::BindIndexBufferInfo &info)
+{
+    vk::CommandBuffer commandBuffer = m_commandBufferPool.Get(info.commandBuffer)->buffer;
+    vk::Buffer buffer = m_bufferPool.Get(info.buffer)->buffer;
+    vk::IndexType indexType = ToVk(info.indexType);
+
+    commandBuffer.bindIndexBuffer(buffer, info.offset, indexType);
+}
+
 } // namespace Renderlib::Object

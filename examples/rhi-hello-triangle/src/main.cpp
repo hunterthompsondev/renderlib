@@ -196,6 +196,9 @@ int main()
 
     device->SetViewport({.commandBuffer = commandBuffer, .extentX = 1024.0f, .extentY = 1024.0f});
     device->SetScissor({.commandBuffer = commandBuffer, .extentX = 1024, .extentY = 1024});
+    device->BindGraphicsPipeline({.commandBuffer = commandBuffer, .pipeline = graphicsPipeline});
+    device->BindVertexBuffer({.commandBuffer = commandBuffer, .buffer = vertexBuffer, .binding = 0, .offset = 0});
+    device->BindIndexBuffer({.commandBuffer = commandBuffer, .buffer = indexBuffer, .indexType = IndexType::UInt16});
 
     device->EndRendering({.commandBuffer = commandBuffer});
 

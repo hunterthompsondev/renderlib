@@ -59,4 +59,10 @@ enum class AttachmentStoreOp : uint8_t
     DontCare,
 };
 
+enum class IndexType : uint8_t
+{
+    UInt16,
+    UInt32,
+};
+
 } // namespace Renderlib::Type

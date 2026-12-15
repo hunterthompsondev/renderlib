@@ -38,4 +38,12 @@ struct BindGroupCreateInfo
     Resource::BindGroupPoolHandle pool;
 };
 
+struct BindBindGroupGraphicsInfo
+{
+    Resource::CommandBufferHandle commandBuffer;
+    Resource::BindGroupHandle bindGroup;
+    Resource::PipelineLayoutHandle pipelineLayout;
+    uint32_t index;
+};
+
 } // namespace Renderlib::Desc

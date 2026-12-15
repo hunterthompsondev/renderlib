@@ -59,10 +59,13 @@ class VulkanDevice : public Device
     void Unmap(Resource::BufferHandle handle) override;
     void Flush(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
     void Invalidate(Resource::BufferHandle handle, uint64_t offset, uint64_t size) override;
+    void BindVertexBuffer(const Desc::BindVertexBufferInfo &info) override;
+    void BindIndexBuffer(const Desc::BindIndexBufferInfo &info) override;
 
     Resource::BindGroupPoolHandle CreateBindGroupPool() override;
     void DestroyBindGroupPool(Resource::BindGroupPoolHandle handle) override;
     void ResetBindGroupPool(Resource::BindGroupPoolHandle handle) override;
+    void BindBindGroupGraphics(const Desc::BindBindGroupGraphicsInfo &info) override;
 
     Resource::BindGroupLayoutHandle CreateBindGroupLayout(const Desc::BindGroupLayoutCreateInfo &info) override;
     void DestroyBindGroupLayout(Resource::BindGroupLayoutHandle handle) override;
@@ -75,6 +78,7 @@ class VulkanDevice : public Device
     void DestroyPipelineLayout(Resource::PipelineLayoutHandle handle) override;
     Resource::GraphicsPipelineHandle CreateGraphicsPipeline(const Desc::GraphicsPipelineCreateInfo &info) override;
     void DestroyGraphicsPipeline(Resource::GraphicsPipelineHandle handle) override;
+    void BindGraphicsPipeline(const Desc::BindGraphicsPipelineInfo &info) override;
 
     Resource::TextureHandle CreateTexture(const Desc::TextureCreateInfo &info) override;
     void DestroyTexture(Resource::TextureHandle handle) override;
