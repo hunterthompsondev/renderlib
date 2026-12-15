@@ -93,6 +93,9 @@ class VulkanDevice : public Device
     void BeginRecording(const Desc::BeginRecordingInfo &info) override;
     void EndRecording(const Desc::EndRecordingInfo &info) override;
 
+    void SetViewport(const Desc::SetViewportInfo &info) override;
+    void SetScissor(const Desc::SetScissorInfo &info) override;
+
   private:
     vk::raii::Device m_device = nullptr;
 

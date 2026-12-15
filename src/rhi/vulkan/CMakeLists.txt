@@ -16,6 +16,7 @@ target_sources(${PROJECT_NAME} PRIVATE
     objects/VulkanDeviceRendering.cpp
     objects/VulkanDeviceRecording.cpp
     objects/VulkanDeviceFence.cpp
+    objects/VulkanDeviceDynamicRendering.cpp
 )
 
 find_package(Vulkan REQUIRED)

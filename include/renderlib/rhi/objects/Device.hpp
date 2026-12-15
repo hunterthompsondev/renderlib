@@ -6,6 +6,7 @@
 #include <renderlib/rhi/descriptors/CommandBufferDesc.hpp>
 #include <renderlib/rhi/descriptors/CommandPoolDesc.hpp>
 #include <renderlib/rhi/descriptors/DeviceDesc.hpp>
+#include <renderlib/rhi/descriptors/DynamicRenderingDesc.hpp>
 #include <renderlib/rhi/descriptors/FenceDesc.hpp>
 #include <renderlib/rhi/descriptors/PipelineDesc.hpp>
 #include <renderlib/rhi/descriptors/QueueDesc.hpp>
@@ -81,6 +82,9 @@ class Device
 
     virtual void BeginRecording(const Desc::BeginRecordingInfo &info) = 0;
     virtual void EndRecording(const Desc::EndRecordingInfo &info) = 0;
+
+    virtual void SetViewport(const Desc::SetViewportInfo &info) = 0;
+    virtual void SetScissor(const Desc::SetScissorInfo &info) = 0;
 };
 
 } // namespace Renderlib::Object

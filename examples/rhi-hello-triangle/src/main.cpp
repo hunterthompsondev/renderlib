@@ -194,6 +194,9 @@ int main()
             },
     });
 
+    device->SetViewport({.commandBuffer = commandBuffer, .extentX = 1024.0f, .extentY = 1024.0f});
+    device->SetScissor({.commandBuffer = commandBuffer, .extentX = 1024, .extentY = 1024});
+
     device->EndRendering({.commandBuffer = commandBuffer});
 
     device->TextureLayoutTransition({.commandBuffer = commandBuffer,
