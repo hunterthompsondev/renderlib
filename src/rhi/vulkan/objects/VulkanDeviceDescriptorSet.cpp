@@ -1,4 +1,5 @@
 #include "VulkanDevice.hpp"
+#include "vulkan/vulkan.hpp"
 
 namespace Renderlib::Object
 {
@@ -42,7 +43,7 @@ void VulkanDevice::WriteBindGroup(const Desc::BindGroupWriteInfo &info)
             .setDstArrayElement(binding.countIndex)
             .setDescriptorType(type);
 
-        if (type == vk::DescriptorType::eUniformBuffer)
+        if (type == vk::DescriptorType::eUniformBuffer || type == vk::DescriptorType::eStorageBuffer)
         {
             Resource::VulkanBuffer *buffer = m_bufferPool.Get(binding.buffer.handle);
 
