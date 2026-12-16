@@ -23,7 +23,7 @@ Resource::BufferHandle VulkanDevice::CreateBuffer(const Desc::BufferCreateInfo &
 
     // Memory allocation
     vk::MemoryAllocateInfo memoryAllocationInfo{};
-    memoryAllocationInfo.setAllocationSize(size).setMemoryTypeIndex(memoryIdx);
+    memoryAllocationInfo.setAllocationSize(memoryReqs.size).setMemoryTypeIndex(memoryIdx);
 
     vk::raii::DeviceMemory memory(m_device, memoryAllocationInfo);
     buffer.bindMemory(*memory, 0);
