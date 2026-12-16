@@ -30,10 +30,9 @@ void VulkanDevice::BeginRendering(const Desc::BeginRenderingInfo &info)
     vk::AttachmentStoreOp storeOp = ToVk(info.depthAttachment.storeOp);
     vk::AttachmentLoadOp loadOp = ToVk(info.depthAttachment.loadOp);
 
-    vk::RenderingAttachmentInfo attachment{};
     vk::ImageView colorView = m_textureViewPool.Get(info.depthAttachment.view)->view;
-    attachment.setImageView(colorView)
-        .setImageLayout(vk::ImageLayout::eColorAttachmentOptimal)
+    depthAttachment.setImageView(colorView)
+        .setImageLayout(vk::ImageLayout::eDepthAttachmentOptimal)
         .setLoadOp(loadOp)
         .setStoreOp(storeOp)
         .setClearValue(vk::ClearValue{
