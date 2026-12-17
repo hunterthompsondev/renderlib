@@ -5,8 +5,11 @@ using namespace Renderlib::Desc;
 
 int main()
 {
-    VulkanContext context =
-        CreateVulkanContext(VulkanContextCreateInfo::DebugOffscreen("d68545f2-f297-247e-8169-9268e0dccc8f"));
+    VulkanContext context = CreateVulkanContext(VulkanContextCreateInfo::DebugOffscreen(""));
+
+    VulkanCommandPool commandPool = CreateVulkanCommandPool(VulkanCommandPoolCreateInfo::Default(context));
+    VulkanCommandBuffer commandBuffer =
+        CreateVulkanCommandBuffer(VulkanCommandBufferCreateInfo::Default(context, commandPool));
 
     return 0;
 }
