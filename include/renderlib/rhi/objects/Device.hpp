@@ -33,6 +33,7 @@ class Device
 
     virtual Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) = 0;
     virtual void DestroyCommandPool(Resource::CommandPoolHandle handle) = 0;
+    virtual void ResetCommandPool(Resource::CommandPoolHandle handle) = 0;
 
     virtual Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) = 0;
     virtual void DestroyCommandBuffer(Resource::CommandBufferHandle handle) = 0;
@@ -81,6 +82,7 @@ class Device
     virtual Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) = 0;
     virtual void DestroyFence(Resource::FenceHandle handle) = 0;
     virtual void FenceWait(const Desc::FenceWaitInfo &info) = 0;
+    virtual void ResetFence(Resource::FenceHandle handle) = 0;
 
     virtual void BeginRendering(const Desc::BeginRenderingInfo &info) = 0;
     virtual void EndRendering(const Desc::EndRenderingInfo &info) = 0;

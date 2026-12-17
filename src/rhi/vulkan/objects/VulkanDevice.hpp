@@ -42,6 +42,7 @@ class VulkanDevice : public Device
 
     Resource::CommandPoolHandle CreateCommandPool(const Desc::CommandPoolCreateInfo &info) override;
     void DestroyCommandPool(Resource::CommandPoolHandle handle) override;
+    void ResetCommandPool(Resource::CommandPoolHandle handle) override;
 
     Resource::CommandBufferHandle CreateCommandBuffer(const Desc::CommandBufferCreateInfo &info) override;
     void DestroyCommandBuffer(Resource::CommandBufferHandle handle) override;
@@ -90,6 +91,7 @@ class VulkanDevice : public Device
     Resource::FenceHandle CreateFence(const Desc::FenceCreateInfo &info) override;
     void DestroyFence(Resource::FenceHandle handle) override;
     void FenceWait(const Desc::FenceWaitInfo &info) override;
+    void ResetFence(Resource::FenceHandle handle) override;
 
     void BeginRendering(const Desc::BeginRenderingInfo &info) override;
     void EndRendering(const Desc::EndRenderingInfo &info) override;

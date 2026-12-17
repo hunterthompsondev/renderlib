@@ -22,4 +22,11 @@ void VulkanDevice::DestroyCommandPool(Resource::CommandPoolHandle handle)
     m_commandPoolPool.Destroy(handle);
 }
 
+void VulkanDevice::ResetCommandPool(Resource::CommandPoolHandle handle)
+{
+    vk::raii::CommandPool *commandPool = &m_commandPoolPool.Get(handle)->pool;
+
+    commandPool->reset();
+}
+
 } // namespace Renderlib::Object

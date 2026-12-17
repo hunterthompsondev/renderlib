@@ -36,4 +36,11 @@ void VulkanDevice::FenceWait(const Desc::FenceWaitInfo &info)
     vk::Result result = m_device.waitForFences(vkFences, info.waitForAll, info.timeout);
 }
 
+void VulkanDevice::ResetFence(Resource::FenceHandle handle)
+{
+    vk::Fence fence = m_fencePool.Get(handle)->fence;
+
+    m_device.resetFences({fence});
+};
+
 } // namespace Renderlib::Object
