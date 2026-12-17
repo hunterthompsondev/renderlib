@@ -8,7 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(${PROJECT_NAME} STATIC
-    src/rhi/RHI.cpp
+    src/Renderlib.cpp
 )
 target_include_directories(${PROJECT_NAME}
     PUBLIC
@@ -17,10 +17,10 @@ target_include_directories(${PROJECT_NAME}
         src
 )
 
-add_subdirectory(src/rhi)
+
+add_subdirectory(src)
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 # Examples
-add_subdirectory(examples/system-query)
-add_subdirectory(examples/hello-suzanne-offscreen-rhi)
+add_subdirectory(examples/hello-suzanne-offscreen)
