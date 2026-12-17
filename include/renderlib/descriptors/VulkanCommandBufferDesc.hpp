@@ -18,7 +18,7 @@ struct VulkanCommandPoolCreateInfo
     uint32_t familyIndex;
     bool transient;
 
-    const Object::VulkanContext &context;
+    const vk::raii::Device *device;
 
     static VulkanCommandPoolCreateInfo Default(const Object::VulkanContext &context);
 };
@@ -26,8 +26,8 @@ struct VulkanCommandPoolCreateInfo
 // Arguably an unnecessary struct but I want to keep things consistent.
 struct VulkanCommandBufferCreateInfo
 {
-    const Object::VulkanContext &context;
-    const Object::VulkanCommandPool &commandPool;
+    const vk::raii::Device *device;
+    const vk::raii::CommandPool *commandPool;
 
     static VulkanCommandBufferCreateInfo Default(const Object::VulkanContext &context,
                                                  const Object::VulkanCommandPool &commandPool);

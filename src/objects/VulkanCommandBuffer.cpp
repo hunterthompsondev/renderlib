@@ -13,7 +13,7 @@ VulkanCommandPool CreateVulkanCommandPool(const Desc::VulkanCommandPoolCreateInf
 
     vk::CommandPoolCreateInfo poolCreateInfo;
     poolCreateInfo.setQueueFamilyIndex(info.familyIndex).setFlags(flags);
-    vk::raii::CommandPool commandPool(info.context.device, poolCreateInfo);
+    vk::raii::CommandPool commandPool(*info.device, poolCreateInfo);
 
     return {
         .commandPool = std::move(commandPool),
@@ -23,11 +23,9 @@ VulkanCommandPool CreateVulkanCommandPool(const Desc::VulkanCommandPoolCreateInf
 VulkanCommandBuffer CreateVulkanCommandBuffer(const Desc::VulkanCommandBufferCreateInfo &info)
 {
     vk::CommandBufferAllocateInfo allocateInfo{};
-    allocateInfo.setCommandPool(info.commandPool.commandPool)
-        .setLevel(vk::CommandBufferLevel::ePrimary)
-        .setCommandBufferCount(1);
+    allocateInfo.setCommandPool(*info.commandPool).setLevel(vk::CommandBufferLevel::ePrimary).setCommandBufferCount(1);
 
-    vk::raii::CommandBuffers commandBuffers(info.context.device, allocateInfo);
+    vk::raii::CommandBuffers commandBuffers(*info.device, allocateInfo);
 
     return {
         .commandBuffer = std::move(commandBuffers[0]),

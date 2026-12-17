@@ -1,5 +1,7 @@
 #include <renderlib/descriptors/VulkanCommandBufferDesc.hpp>
 
+#include <renderlib/objects/VulkanCommandBuffer.hpp>
+
 namespace Renderlib::Desc
 {
 
@@ -8,7 +10,7 @@ VulkanCommandPoolCreateInfo VulkanCommandPoolCreateInfo::Default(const Object::V
     return {
         .familyIndex = 0,
         .transient = true,
-        .context = context,
+        .device = &context.device,
     };
 }
 
@@ -16,8 +18,8 @@ VulkanCommandBufferCreateInfo VulkanCommandBufferCreateInfo::Default(const Objec
                                                                      const Object::VulkanCommandPool &commandPool)
 {
     return {
-        .context = context,
-        .commandPool = commandPool,
+        .device = &context.device,
+        .commandPool = &commandPool.commandPool,
     };
 }
 
