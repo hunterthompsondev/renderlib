@@ -1,6 +1,8 @@
 #include <cstdint>
-
+#include <cstdio>
 #include <cstring>
+
+#include <iostream>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -21,6 +23,8 @@ using namespace Renderlib::Desc;
 using namespace Renderlib::Resource;
 
 constexpr static uint32_t MAX_LIGHTS = 8;
+constexpr static uint32_t fps = 60;
+constexpr static uint32_t frameCount = 300; // 5 seconds
 
 struct FrameData
 {
@@ -80,7 +84,7 @@ int main()
         glm::radians(60.0f), static_cast<float>(outputWidth) / static_cast<float>(outputHeight), 0.1f, 100.0f);
     projection[1][1] *= -1.0f;
 
-    const FrameData frameData = {
+    FrameData frameData = {
         .view = view,
         .projection = projection,
         .viewProjection = projection * view,
@@ -172,7 +176,6 @@ int main()
     });
     void *frameDataBufferMapped = device->Map(frameDataBuffer);
     std::memcpy(frameDataBufferMapped, &frameData, sizeof(FrameData));
-    device->Unmap(frameDataBuffer);
 
     BufferHandle lightDataBuffer = device->CreateBuffer({
         .memoryPropertyFlags = MemoryPropertyFlags::HostVisible | MemoryPropertyFlags::HostCoherent,
@@ -188,6 +191,7 @@ int main()
         .bufferUsageFlags = BufferUsageFlags::TransferDst,
         .size = outputWidth * outputHeight * sizeof(uint32_t),
     });
+    void *renderTargetOutputMapped = device->Map(renderTargetOutput);
 
     // Configure binds
     BindGroupPoolHandle bindGroupPool = device->CreateBindGroupPool();
@@ -313,150 +317,171 @@ int main()
     // Create fence
     FenceHandle fence = device->CreateFence({.startSignaled = false});
 
+    // Configure ffmpeg
+    FILE *ffmpeg = popen("ffmpeg -y -f rawvideo -pixel_format rgba -video_size 2048x2048 "
+                         "-framerate 60 -i - -c:v libx264 -crf 18 -pix_fmt yuv420p output.mp4",
+                         "w");
+    if (!ffmpeg)
+        throw std::runtime_error("could not start ffmpeg");
+
     // Render
-    device->BeginRecording({.commandBuffer = commandBuffer});
-    device->TextureLayoutTransition({
-        .commandBuffer = commandBuffer,
-        .texture = renderTarget,
-        .oldLayout = TextureLayout::Undefined,
-        .newLayout = TextureLayout::ColorAttachmentOptimal,
-        .srcAccessFlags = TextureAccessFlags::None,
-        .dstAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
-        .srcStage = PipelineStageFlags::TopOfPipe,
-        .dstStage = PipelineStageFlags::ColorAttachmentOutput,
-        .ascpectFlags = TextureAspectFlags::Color,
-        .baseMipLevel = 0,
-        .mipLevels = 1,
-        .baseArrayLayer = 0,
-        .arrayLayers = 1,
-    });
-    device->TextureLayoutTransition({
-        .commandBuffer = commandBuffer,
-        .texture = renderTargetDepth,
-        .oldLayout = TextureLayout::Undefined,
-        .newLayout = TextureLayout::DepthAttachmentOptimal,
-        .srcAccessFlags = TextureAccessFlags::None,
-        .dstAccessFlags = TextureAccessFlags::DepthStencilAttachmentWrite,
-        .srcStage = PipelineStageFlags::TopOfPipe,
-        .dstStage = PipelineStageFlags::EarlyFragmentTests,
-        .ascpectFlags = TextureAspectFlags::Depth,
-        .baseMipLevel = 0,
-        .mipLevels = 1,
-        .baseArrayLayer = 0,
-        .arrayLayers = 1,
-    });
-    device->BeginRendering({
-        .commandBuffer = commandBuffer,
-        .extent = {outputWidth, outputHeight},
-        .offset = {0, 0},
-        .colorAttachments =
-            {
+    for (uint32_t i = 0; i < frameCount; i++)
+    {
+        frameData.time++;
+        frameData.cameraPosition = frameData.cameraPosition + glm::vec3{0.0f, 0.05f, 0.0f};
+        frameData.view =
+            glm::lookAt(frameData.cameraPosition, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        std::memcpy(frameDataBufferMapped, &frameData, sizeof(FrameData));
+        frameData.viewProjection = frameData.projection * frameData.view;
+        // std::cout << frameData.cameraPosition.y << "\n";
+
+        device->ResetCommandPool(commandPool);
+        device->BeginRecording({.commandBuffer = commandBuffer});
+        device->TextureLayoutTransition({
+            .commandBuffer = commandBuffer,
+            .texture = renderTarget,
+            .oldLayout = TextureLayout::Undefined,
+            .newLayout = TextureLayout::ColorAttachmentOptimal,
+            .srcAccessFlags = TextureAccessFlags::None,
+            .dstAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
+            .srcStage = PipelineStageFlags::TopOfPipe,
+            .dstStage = PipelineStageFlags::ColorAttachmentOutput,
+            .ascpectFlags = TextureAspectFlags::Color,
+            .baseMipLevel = 0,
+            .mipLevels = 1,
+            .baseArrayLayer = 0,
+            .arrayLayers = 1,
+        });
+        device->TextureLayoutTransition({
+            .commandBuffer = commandBuffer,
+            .texture = renderTargetDepth,
+            .oldLayout = TextureLayout::Undefined,
+            .newLayout = TextureLayout::DepthAttachmentOptimal,
+            .srcAccessFlags = TextureAccessFlags::None,
+            .dstAccessFlags = TextureAccessFlags::DepthStencilAttachmentWrite,
+            .srcStage = PipelineStageFlags::TopOfPipe,
+            .dstStage = PipelineStageFlags::EarlyFragmentTests,
+            .ascpectFlags = TextureAspectFlags::Depth,
+            .baseMipLevel = 0,
+            .mipLevels = 1,
+            .baseArrayLayer = 0,
+            .arrayLayers = 1,
+        });
+        device->BeginRendering({
+            .commandBuffer = commandBuffer,
+            .extent = {outputWidth, outputHeight},
+            .offset = {0, 0},
+            .colorAttachments =
                 {
-                    .view = renderTargetView,
-                    .loadOp = AttachmentLoadOp::Clear,
-                    .storeOp = AttachmentStoreOp::Store,
-                    .clear = {0.0030f, 0.0050f, 0.0050f, 1.0f},
+                    {
+                        .view = renderTargetView,
+                        .loadOp = AttachmentLoadOp::Clear,
+                        .storeOp = AttachmentStoreOp::Store,
+                        .clear = {0.0030f, 0.0050f, 0.0050f, 1.0f},
+                    },
                 },
-            },
-        .depthAttachment =
-            {
-                .view = renderTargetViewDepth,
-                .loadOp = AttachmentLoadOp::Clear,
-                .storeOp = AttachmentStoreOp::DontCare,
-                .clear = 1.0f,
-            },
-    });
-    device->SetViewport({
-        .commandBuffer = commandBuffer,
-        .extent = {static_cast<float>(outputWidth), static_cast<float>(outputHeight)},
-        .offset = {0.0f, 0.0f},
-        .minDepth = 0.0f,
-        .maxDepth = 1.0f,
-    });
-    device->SetScissor({
-        .commandBuffer = commandBuffer,
-        .extent = {outputWidth, outputHeight},
-        .offset = {0, 0},
-    });
-    device->BindGraphicsPipeline({
-        .commandBuffer = commandBuffer,
-        .pipeline = graphicsPipeline,
-    });
-    device->BindBindGroupGraphics({
-        .commandBuffer = commandBuffer,
-        .bindGroup = bindGroup,
-        .pipelineLayout = graphicsPipelineLayout,
-        .index = 0,
-    });
-    device->BindVertexBuffer({
-        .commandBuffer = commandBuffer,
-        .buffer = vertexBuffer,
-        .binding = 0,
-        .offset = 0,
-    });
-    device->BindIndexBuffer({
-        .commandBuffer = commandBuffer,
-        .buffer = indexBuffer,
-        .indexType = IndexType::UInt16,
-        .offset = 0,
-    });
-    device->DrawIndexed({
-        .commandBuffer = commandBuffer,
-        .indexCount = static_cast<uint32_t>(indices.size()),
-        .instanceCount = 1,
-        .firstIndex = 0,
-        .vertexOffset = 0,
-        .firstInstance = 0,
-    });
-    device->EndRendering({.commandBuffer = commandBuffer});
-    device->TextureLayoutTransition({
-        .commandBuffer = commandBuffer,
-        .texture = renderTarget,
-        .oldLayout = TextureLayout::ColorAttachmentOptimal,
-        .newLayout = TextureLayout::TransferSrcOptimal,
-        .srcAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
-        .dstAccessFlags = TextureAccessFlags::TransferRead,
-        .srcStage = PipelineStageFlags::ColorAttachmentOutput,
-        .dstStage = PipelineStageFlags::Transfer,
-        .ascpectFlags = TextureAspectFlags::Color,
-        .baseMipLevel = 0,
-        .mipLevels = 1,
-        .baseArrayLayer = 0,
-        .arrayLayers = 1,
-    });
-    device->TextureCopyToBuffer({
-        .commandBuffer = commandBuffer,
-        .texture = renderTarget,
-        .buffer = renderTargetOutput,
-        .textureLayout = TextureLayout::TransferSrcOptimal,
-        .aspectFlags = TextureAspectFlags::Color,
-        .extent3D = {outputWidth, outputHeight, 1},
-        .offset3D = {0, 0, 0},
-        .bufferOffset = 0,
-        .rowLength = 0,
-        .imageHeight = 0,
-        .mipLevel = 0,
-        .baseArrayLayer = 0,
-        .arrayLayers = 1,
-    });
-    device->EndRecording({.commandBuffer = commandBuffer});
-    device->QueueSubmit({
-        .queue = queue,
-        .fence = fence,
-        .commandBuffers = {commandBuffer},
-    });
-    device->FenceWait({
-        .fences = {fence},
-        .waitForAll = true,
-        .timeout = std::numeric_limits<uint64_t>::max(),
-    });
+            .depthAttachment =
+                {
+                    .view = renderTargetViewDepth,
+                    .loadOp = AttachmentLoadOp::Clear,
+                    .storeOp = AttachmentStoreOp::DontCare,
+                    .clear = 1.0f,
+                },
+        });
+        device->SetViewport({
+            .commandBuffer = commandBuffer,
+            .extent = {static_cast<float>(outputWidth), static_cast<float>(outputHeight)},
+            .offset = {0.0f, 0.0f},
+            .minDepth = 0.0f,
+            .maxDepth = 1.0f,
+        });
+        device->SetScissor({
+            .commandBuffer = commandBuffer,
+            .extent = {outputWidth, outputHeight},
+            .offset = {0, 0},
+        });
+        device->BindGraphicsPipeline({
+            .commandBuffer = commandBuffer,
+            .pipeline = graphicsPipeline,
+        });
+        device->BindBindGroupGraphics({
+            .commandBuffer = commandBuffer,
+            .bindGroup = bindGroup,
+            .pipelineLayout = graphicsPipelineLayout,
+            .index = 0,
+        });
+        device->BindVertexBuffer({
+            .commandBuffer = commandBuffer,
+            .buffer = vertexBuffer,
+            .binding = 0,
+            .offset = 0,
+        });
+        device->BindIndexBuffer({
+            .commandBuffer = commandBuffer,
+            .buffer = indexBuffer,
+            .indexType = IndexType::UInt16,
+            .offset = 0,
+        });
+        device->DrawIndexed({
+            .commandBuffer = commandBuffer,
+            .indexCount = static_cast<uint32_t>(indices.size()),
+            .instanceCount = 1,
+            .firstIndex = 0,
+            .vertexOffset = 0,
+            .firstInstance = 0,
+        });
+        device->EndRendering({.commandBuffer = commandBuffer});
+        device->TextureLayoutTransition({
+            .commandBuffer = commandBuffer,
+            .texture = renderTarget,
+            .oldLayout = TextureLayout::ColorAttachmentOptimal,
+            .newLayout = TextureLayout::TransferSrcOptimal,
+            .srcAccessFlags = TextureAccessFlags::ColorAttachmentWrite,
+            .dstAccessFlags = TextureAccessFlags::TransferRead,
+            .srcStage = PipelineStageFlags::ColorAttachmentOutput,
+            .dstStage = PipelineStageFlags::Transfer,
+            .ascpectFlags = TextureAspectFlags::Color,
+            .baseMipLevel = 0,
+            .mipLevels = 1,
+            .baseArrayLayer = 0,
+            .arrayLayers = 1,
+        });
+        device->TextureCopyToBuffer({
+            .commandBuffer = commandBuffer,
+            .texture = renderTarget,
+            .buffer = renderTargetOutput,
+            .textureLayout = TextureLayout::TransferSrcOptimal,
+            .aspectFlags = TextureAspectFlags::Color,
+            .extent3D = {outputWidth, outputHeight, 1},
+            .offset3D = {0, 0, 0},
+            .bufferOffset = 0,
+            .rowLength = 0,
+            .imageHeight = 0,
+            .mipLevel = 0,
+            .baseArrayLayer = 0,
+            .arrayLayers = 1,
+        });
+        device->EndRecording({.commandBuffer = commandBuffer});
+        device->QueueSubmit({
+            .queue = queue,
+            .fence = fence,
+            .commandBuffers = {commandBuffer},
+        });
+        device->FenceWait({
+            .fences = {fence},
+            .waitForAll = true,
+            .timeout = std::numeric_limits<uint64_t>::max(),
+        });
+        device->ResetFence(fence);
 
-    void *mapped = device->Map(renderTargetOutput);
-    std::vector<uint8_t> pixels(outputWidth * outputHeight * 4);
-    std::memcpy(pixels.data(), mapped, pixels.size());
+        std::fwrite(renderTargetOutputMapped, 1, outputWidth * outputHeight * 4, ffmpeg);
+    }
+
+    device->Unmap(frameDataBuffer);
     device->Unmap(renderTargetOutput);
+    pclose(ffmpeg);
 
-    stbi_write_png("offscreen_output.png", outputWidth, outputHeight, 4, pixels.data(), outputWidth * 4);
+    // stbi_write_png("offscreen_output.png", outputWidth, outputHeight, 4, pixels.data(), outputWidth * 4);
 
     return 0;
 }
